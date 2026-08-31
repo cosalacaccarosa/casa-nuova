@@ -125,6 +125,7 @@ const CONFIG = {
     { titolo: "Le galline", nota: "Sì, le abbiamo messe anche nella lista dei regali. Era una trappola e ci sei cascato." },
     { titolo: "Un altro set di tazze", nota: "" },
     { titolo: "Gli scacchi", nota: "" },
+    { titolo: "I cani", nota: "A meno che non si chiami Pacho. Lui resta l\'unica eccezione riconosciuta." },
     { titolo: "Ex, o fidanzati non approvati dalla Corte Suprema", nota: "La Corte Suprema è Milena." },
     { titolo: "L\'intenzione di aprire un conto corrente", nota: "Entri per un caffè, esci con un piano di risparmio." },
     { titolo: "I bambini", nota: "" },
@@ -145,10 +146,6 @@ const CONFIG = {
       r: "No. Basta che non venite dalla campagna.",
     },
     {
-      d: "Posso portare il cane?",
-      r: "Sì, se si chiama Pacho.",
-    },
-    {
       d: "Posso portare i bambini?",
       r: "No. Mai.",
     },
@@ -157,9 +154,31 @@ const CONFIG = {
       r: "Sì.",
     },
     {
+      d: "Dove parcheggio?",
+      r: "In macchina: lasciala vicino al ristorante Il Borgo e ti veniamo a prendere. In motorino: sali e entra direttamente nel giardino.",
+    },
+    {
       d: "Ci sono scale?",
       r: "Poche poche. Piano terra.",
     },
+  ],
+
+  /* --- CHI TROVERAI ----------------------------------------------------
+     Metti la vostra foto dentro  assets/foto/  e scrivi qui il nome del file.
+     Finche il file non c\'e, al suo posto resta un riquadro con la didascalia.
+     ------------------------------------------------------------------- */
+  chiTroverai: {
+    file: "noi.jpg",
+    didascalia: "Noi due. Uno dei due è quasi sempre in casa.",
+  },
+
+  /* --- LE FOTO PER ARRIVARE --------------------------------------------
+     Vanno sotto le indicazioni, dentro "Dove siamo".
+     Si ingrandiscono con un tocco.
+     ------------------------------------------------------------------- */
+  fotoArrivo: [
+    { file: "come-arrivare.jpg", didascalia: "La salita da prendere, e dove lasciare la macchina." },
+    { file: "cancello.jpg",      didascalia: "Il nostro cancello, in fondo alla salita." },
   ],
 
   /* --- LE GALLINE ------------------------------------------------------
@@ -202,20 +221,6 @@ const CONFIG = {
     aperturaMessaggio: "Ciao! Ho compilato il modulo sul sito 🏡",
   },
 
-  /* --- GALLERIA --------------------------------------------------------
-     Metti le tue foto dentro la cartella  assets/foto/  e poi scrivi qui
-     il nome del file. Esempio:
-         { file: "cucina.jpg", didascalia: "La cucina, finalmente" },
-     Le voci senza "file" restano dei segnaposto colorati.
-     ------------------------------------------------------------------- */
-  foto: [
-    { file: null, didascalia: "Il giorno delle chiavi",        emoji: "🔑" },
-    { file: null, didascalia: "Montaggio mobili, atto primo",  emoji: "🔧" },
-    { file: null, didascalia: "La cucina",                     emoji: "🍳" },
-    { file: null, didascalia: "Il divano contestato",          emoji: "🛋️" },
-    { file: null, didascalia: "Vista dalla finestra",          emoji: "🌅" },
-    { file: null, didascalia: "Primo caffè da conviventi",     emoji: "☕" },
-  ],
 
 };
 

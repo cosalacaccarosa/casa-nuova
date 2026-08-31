@@ -399,44 +399,6 @@ button { font: inherit; color: inherit; }
   line-height: 1;
 }
 
-/* --- galleria --------------------------------------------------------- */
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1rem;
-}
-.shot {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--raggio-s);
-  overflow: hidden;
-  background: linear-gradient(145deg, color-mix(in srgb, var(--salvia) 30%, var(--carta)), color-mix(in srgb, var(--ocra) 24%, var(--carta)));
-  border: 1px solid var(--bordo);
-  box-shadow: var(--ombra);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: .4rem; padding: 1rem; text-align: center;
-  transition: transform var(--transizione), box-shadow var(--transizione);
-}
-.shot img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
-.shot--photo { cursor: zoom-in; }
-.shot--photo:hover { transform: scale(1.02); box-shadow: var(--ombra-alta); }
-.shot__emoji {
-  font-size: 2.4rem;
-  width: 4.2rem; height: 4.2rem;
-  display: grid; place-content: center;
-  border-radius: 50%;
-  background: rgba(255,255,255,.42);
-  box-shadow: 0 6px 16px -8px rgba(43,38,34,.4);
-  transition: transform var(--transizione);
-}
-.shot:not(.shot--photo):hover .shot__emoji { transform: translateY(-4px) scale(1.06); }
-.shot__cap { font-size: .85rem; color: var(--inchiostro-soft); font-style: italic; }
-.shot--photo .shot__cap {
-  position: absolute; inset: auto 0 0 0; z-index: 1;
-  background: linear-gradient(transparent, rgba(0,0,0,.72));
-  color: #fff; font-style: normal; padding: 1.8rem .8rem .7rem; text-align: left;
-}
-
 /* --- rsvp ------------------------------------------------------------- */
 .section--rsvp { text-align: center; }
 .section--rsvp .section__intro { margin-inline: auto; }
@@ -542,6 +504,79 @@ button { font: inherit; color: inherit; }
   color: var(--inchiostro-soft);
   text-align: center;
 }
+
+/* --- le foto ---------------------------------------------------------- */
+.ritratto {
+  margin: 0;
+  border-radius: var(--raggio);
+  overflow: hidden;
+  border: 1px solid var(--bordo);
+  box-shadow: var(--ombra-alta);
+  background: var(--carta);
+  cursor: zoom-in;
+  transition: transform var(--transizione), box-shadow var(--transizione);
+}
+.ritratto:hover { transform: translateY(-4px); }
+.ritratto img { width: 100%; height: auto; display: block; }
+.ritratto__testo {
+  padding: 1rem 1.2rem;
+  font-size: .92rem;
+  font-style: italic;
+  color: var(--inchiostro-soft);
+  text-align: center;
+}
+
+.foto-arrivo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+.scatto {
+  margin: 0;
+  border-radius: var(--raggio-s);
+  overflow: hidden;
+  border: 1px solid var(--bordo);
+  box-shadow: var(--ombra);
+  background: var(--carta);
+  cursor: zoom-in;
+  transition: transform var(--transizione), box-shadow var(--transizione);
+}
+.scatto:hover { transform: translateY(-3px); box-shadow: var(--ombra-alta); }
+.scatto img { width: 100%; height: auto; display: block; aspect-ratio: 4 / 3; object-fit: cover; }
+.scatto__testo {
+  padding: .8rem 1rem;
+  font-size: .85rem;
+  color: var(--inchiostro-soft);
+  text-align: left;
+}
+
+/* quando la foto non c'è ancora */
+.ritratto--vuota, .scatto--vuota {
+  display: grid;
+  place-items: center;
+  gap: .6rem;
+  padding: 2.5rem 1.2rem;
+  cursor: default;
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--salvia) 55%, transparent);
+  background: color-mix(in srgb, var(--salvia) 8%, var(--carta));
+  text-align: center;
+}
+.ritratto--vuota:hover, .scatto--vuota:hover { transform: none; }
+.ritratto--vuota { min-height: 240px; }
+.scatto--vuota { min-height: 180px; }
+.ritratto__icona, .scatto__icona {
+  font-size: 1.9rem;
+  width: 3.4rem; height: 3.4rem;
+  display: grid; place-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.5);
+}
+.ritratto--vuota .ritratto__testo, .scatto--vuota .scatto__testo { padding: 0; text-align: center; }
+
+/* la sezione della vostra foto è centrata */
+.section--chi { text-align: center; }
 
 /* --- footer ----------------------------------------------------------- */
 .footer {

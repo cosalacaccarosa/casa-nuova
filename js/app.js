@@ -288,17 +288,19 @@
   })();
 
   /* ---------------------------------------------------------------------
-     GALLERIA + LIGHTBOX
+     LE FOTO
+     Una sola lightbox condivisa, e una funzione che costruisce ogni foto.
+     Se il file non esiste ancora, al suo posto resta un riquadro con la
+     didascalia: la pagina non si rompe mai.
      ------------------------------------------------------------------- */
-  (function galleria() {
-    const lista = $("#gallery");
-    if (!lista || !Array.isArray(CONFIG.foto)) return;
-
+  const Foto = (function () {
     const box = $("#lightbox");
     const img = $("#lightbox-img");
     const cap = $("#lightbox-cap");
+    let ultimoAperto = null;
 
     function apri(src, testo) {
+      ultimoAperto = document.activeElement;
       img.src = src;
       img.alt = testo || "";
       cap.textContent = testo || "";
@@ -310,50 +312,85 @@
       box.hidden = true;
       img.src = "";
       document.body.style.overflow = "";
+      if (ultimoAperto && ultimoAperto.focus) ultimoAperto.focus();
     }
 
-    $("#lightbox-close").addEventListener("click", chiudi);
-    box.addEventListener("click", (e) => { if (e.target === box) chiudi(); });
-    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) chiudi(); });
+    if (box) {
+      $("#lightbox-close").addEventListener("click", chiudi);
+      box.addEventListener("click", (e) => { if (e.target === box) chiudi(); });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !box.hidden) chiudi();
+      });
+    }
 
-    CONFIG.foto.forEach((foto) => {
-      const li = document.createElement("li");
+    /* Costruisce una foto ingrandibile dentro `dove`.
+       Parte sempre dal riquadro di riserva e ci mette la foto solo se il file
+       esiste davvero: cosi non si vede mai un'immagine rotta, e la pagina
+       funziona anche prima che le foto vengano caricate. */
+    function monta(dove, voce, classe) {
+      const didascalia = voce.didascalia || "";
 
-      if (foto.file) {
-        li.className = "shot shot--photo";
-        li.tabIndex = 0;
-        li.setAttribute("role", "button");
-        const src = "assets/foto/" + foto.file;
-        const el = document.createElement("img");
-        el.src = src;
-        el.alt = foto.didascalia || "";
-        el.loading = "lazy";
-        // se il file non esiste, torna al segnaposto invece di mostrare l'icona rotta
-        el.addEventListener("error", () => {
-          li.className = "shot";
-          li.removeAttribute("role");
-          li.removeAttribute("tabindex");
-          li.innerHTML =
-            '<span class="shot__emoji" aria-hidden="true">' + (foto.emoji || "📷") + "</span>" +
-            '<span class="shot__cap">' + (foto.didascalia || "") + "</span>";
-        });
-        li.appendChild(el);
-        const c = document.createElement("span");
-        c.className = "shot__cap";
-        c.textContent = foto.didascalia || "";
-        li.appendChild(c);
-
-        li.addEventListener("click", () => apri(src, foto.didascalia));
-        li.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apri(src, foto.didascalia); }
-        });
-      } else {
-        li.className = "shot";
-        li.innerHTML =
-          '<span class="shot__emoji" aria-hidden="true">' + (foto.emoji || "📷") + "</span>" +
-          '<span class="shot__cap">' + (foto.didascalia || "") + "</span>";
+      function segnaposto() {
+        dove.className = classe + " " + classe + "--vuota";
+        dove.removeAttribute("role");
+        dove.removeAttribute("tabindex");
+        dove.removeAttribute("aria-label");
+        dove.innerHTML = "";
+        const i = el("span", classe + "__icona", "📷");
+        i.setAttribute("aria-hidden", "true");
+        dove.appendChild(i);
+        dove.appendChild(el("span", classe + "__testo", didascalia));
       }
 
+      function mostraFoto(src) {
+        const im = document.createElement("img");
+        im.src = src;
+        im.alt = didascalia;
+
+        dove.className = classe;
+        dove.innerHTML = "";
+        dove.appendChild(im);
+        if (didascalia) dove.appendChild(el("figcaption", classe + "__testo", didascalia));
+
+        dove.tabIndex = 0;
+        dove.setAttribute("role", "button");
+        dove.setAttribute("aria-label", "Ingrandisci: " + didascalia);
+        dove.addEventListener("click", () => apri(src, didascalia));
+        dove.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apri(src, didascalia); }
+        });
+      }
+
+      segnaposto();
+      if (!voce.file) return;
+
+      const src = "assets/foto/" + voce.file;
+      const prova = new Image();
+      prova.onload = () => mostraFoto(src);   // il file c'e: la foto prende il posto del riquadro
+      prova.onerror = () => {};               // il file non c'e: resta il riquadro
+      prova.src = src;
+    }
+
+    return { monta };
+  })();
+
+  /* --- la vostra foto --- */
+  (function ritratto() {
+    const dove = $("#ritratto");
+    if (!dove || !CONFIG.chiTroverai) return;
+    Foto.monta(dove, CONFIG.chiTroverai, "ritratto");
+  })();
+
+  /* --- le due foto per arrivare --- */
+  (function fotoArrivo() {
+    const lista = $("#foto-arrivo");
+    if (!lista || !Array.isArray(CONFIG.fotoArrivo)) return;
+
+    CONFIG.fotoArrivo.forEach((voce) => {
+      const li = document.createElement("li");
+      const fig = document.createElement("figure");
+      Foto.monta(fig, voce, "scatto");
+      li.appendChild(fig);
       lista.appendChild(li);
     });
   })();
@@ -637,7 +674,7 @@
       ".card",
       ".dont li",
       ".faq details",
-      ".shot",
+      ".scatto",
       ".where__notes li",
       ".modulo .campo",
     ];

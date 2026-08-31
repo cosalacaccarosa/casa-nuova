@@ -142,19 +142,17 @@ push(`| Bottone | ${daHtml(/id="map-link"[^>]*>[\s\S]*?<\/svg>\s*([^<]+)</, "map
 push("");
 
 /* ---------- 9. GALLERIA ---------- */
-push("## 7 · Galleria");
+push("## 7 · Le foto");
 push("");
-push(`**Titolo:** ${daHtml(/id="galleria">[\s\S]*?<h2 class="h2">([\s\S]*?)<\/h2>/, "t gal")}`);
-push(`**Sottotitolo:** ${daHtml(/id="galleria">[\s\S]*?section__intro">([\s\S]*?)<\/p>/, "i gal")}`);
+push("Le foto vanno messe nella cartella `assets/foto/`.");
+push("Finché il file non c'è, al suo posto resta un riquadro con la didascalia.");
 push("");
-push("Le foto non ci sono ancora: al loro posto ci sono sei riquadri colorati.");
-push("");
-push("| Didascalia | Icona | File della foto |");
+push("| Dove | Nome del file | Didascalia |");
 push("|---|---|---|");
-CONFIG.foto.forEach((f) => push(`| ${f.didascalia} | ${f.emoji || ""} | ${f.file || "(ancora nessuna)"} |`));
+push(`| Sezione "Chi troverai" | ${CONFIG.chiTroverai.file} | ${CONFIG.chiTroverai.didascalia} |`);
+CONFIG.fotoArrivo.forEach((f) => push(`| Sotto "Dove siamo" | ${f.file} | ${f.didascalia} |`));
 push("");
 
-/* ---------- 10. SCRIVICI ---------- */
 push("## 8 · Fatecelo sapere");
 push("");
 push(`**Titolo:** ${daHtml(/id="scrivici">[\s\S]*?<h2 class="h2">([\s\S]*?)<\/h2>/, "t rsvp")}`);

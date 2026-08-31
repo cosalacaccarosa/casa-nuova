@@ -119,6 +119,7 @@ _La ruota usa gli stessi oggetti e le stesse frasi della sezione 2._
 | Le galline | Sì, le abbiamo messe anche nella lista dei regali. Era una trappola e ci sei cascato. |
 | Un altro set di tazze |  |
 | Gli scacchi |  |
+| I cani | A meno che non si chiami Pacho. Lui resta l'unica eccezione riconosciuta. |
 | Ex, o fidanzati non approvati dalla Corte Suprema | La Corte Suprema è Milena. |
 | L'intenzione di aprire un conto corrente | Entri per un caffè, esci con un piano di risparmio. |
 | I bambini |  |
@@ -140,10 +141,6 @@ R. Non è obbligatorio. Magari un po' prima, così non stiamo proprio in condizi
 
 R. No. Basta che non venite dalla campagna.
 
-**D. Posso portare il cane?**
-
-R. Sì, se si chiama Pacho.
-
 **D. Posso portare i bambini?**
 
 R. No. Mai.
@@ -151,6 +148,10 @@ R. No. Mai.
 **D. Posso portare le galline?**
 
 R. Sì.
+
+**D. Dove parcheggio?**
+
+R. In macchina: lasciala vicino al ristorante Il Borgo e ti veniamo a prendere. In motorino: sali e entra direttamente nel giardino.
 
 **D. Ci sono scale?**
 
@@ -170,21 +171,16 @@ R. Poche poche. Piano terra.
 | Indicazione 4 | 🚗 In macchina: conviene parcheggiare dalle parti del ristorante Il Borgo. |
 | Bottone | Aprimi su Maps |
 
-## 7 · Galleria
+## 7 · Le foto
 
-**Titolo:** La casa, in ordine sparso
-**Sottotitolo:** Lavori in corso. Come noi, del resto.
+Le foto vanno messe nella cartella `assets/foto/`.
+Finché il file non c'è, al suo posto resta un riquadro con la didascalia.
 
-Le foto non ci sono ancora: al loro posto ci sono sei riquadri colorati.
-
-| Didascalia | Icona | File della foto |
+| Dove | Nome del file | Didascalia |
 |---|---|---|
-| Il giorno delle chiavi | 🔑 | (ancora nessuna) |
-| Montaggio mobili, atto primo | 🔧 | (ancora nessuna) |
-| La cucina | 🍳 | (ancora nessuna) |
-| Il divano contestato | 🛋️ | (ancora nessuna) |
-| Vista dalla finestra | 🌅 | (ancora nessuna) |
-| Primo caffè da conviventi | ☕ | (ancora nessuna) |
+| Sezione "Chi troverai" | noi.jpg | Noi due. Uno dei due è quasi sempre in casa. |
+| Sotto "Dove siamo" | come-arrivare.jpg | La salita da prendere, e dove lasciare la macchina. |
+| Sotto "Dove siamo" | cancello.jpg | Il nostro cancello, in fondo alla salita. |
 
 ## 8 · Fatecelo sapere
 
