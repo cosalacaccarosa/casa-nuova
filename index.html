@@ -3,12 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<!-- Tiene il sito fuori da Google e dagli archivi pubblici.
-     Se un giorno vuoi che sia indicizzabile, cancella le due righe qui sotto. -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-
 <title>Milena &amp; Sasà — casa nuova</title>
 <meta name="description" content="Un invito.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
@@ -16,22 +12,22 @@
 </head>
 <body>
 
-<a class="skip" href="#cosa-portare">Salta al contenuto</a>
+<a class="skip" href="#storia">Salta al contenuto</a>
 
 <!-- ============================ HERO ============================ -->
 <header class="hero">
   <div class="hero__glow" aria-hidden="true"></div>
   <div class="wrap">
     <p class="hero__eyebrow">Notizia dell'anno</p>
-    <h1 class="hero__title">
+    <h1 class="hero__title" id="titolo">
       <span data-fill="lei">Milena</span>
       <span class="amp" aria-hidden="true">&amp;</span>
       <span class="sr-only">e</span>
       <span data-fill="lui">Sasà</span>
     </h1>
     <p class="hero__lead">
-      Abbiamo trovato casa. Insieme. Con un solo citofono, un solo frigorifero
-      e una quantità di scatoloni che preferiamo non quantificare.
+      Ci conosciamo da una vita, stiamo insieme da un anno e mezzo e adesso
+      abbiamo quaranta metri quadri, un terrazzo con vista mare e un solo citofono.
     </p>
 
     <div class="countdown" id="countdown" role="status" aria-live="polite">
@@ -40,19 +36,60 @@
       <p class="countdown__date" id="cd-date"></p>
     </div>
 
+    <!-- lo zerbino vero, comprato in un momento di debolezza -->
+    <div class="zerbino-box">
+      <div class="zerbino" role="img" aria-label="Zerbino con scritto: gente che entra, gente che esce">
+        <span class="zerbino__testo">Gente che entra<br>Gente che esce</span>
+      </div>
+      <p class="zerbino__nota">
+        Lo zerbino esiste davvero. È la cosa più stupida che abbiamo comprato
+        e non ce ne pentiamo nemmeno un po'.
+      </p>
+    </div>
+
     <p class="hero__invite">
       Non ci sarà una festa con data e ora.<br>
       <strong>La porta è aperta: venite quando volete.</strong>
     </p>
 
-    <a class="scroll-hint" href="#cosa-portare">
-      <span>Ma cosa porto?</span>
+    <a class="scroll-hint" href="#storia">
+      <span>Come ci siamo arrivati</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6"/></svg>
     </a>
   </div>
 </header>
 
 <main>
+
+<!-- ========================== STORIA ============================ -->
+<section class="section section--storia" id="storia">
+  <div class="wrap wrap--narrow">
+    <h2 class="h2">Come siamo finiti qui</h2>
+    <p class="section__intro">La versione breve, senza le parti noiose.</p>
+    <ol class="timeline" id="timeline"></ol>
+  </div>
+</section>
+
+<!-- ======================== INQUILINI =========================== -->
+<section class="section section--inquilini" id="inquilini">
+  <div class="wrap">
+    <h2 class="h2">I due inquilini</h2>
+    <p class="section__intro">Sappi con chi hai a che fare prima di suonare.</p>
+
+    <div class="inquilini" id="inquilini-lista"></div>
+
+    <h3 class="h3">Chi fa cosa</h3>
+    <ul class="split" id="split"></ul>
+  </div>
+</section>
+
+<!-- ====================== LA CASA IN NUMERI ===================== -->
+<section class="section section--numeri" id="numeri">
+  <div class="wrap">
+    <h2 class="h2">La casa, in quattro numeri</h2>
+    <ul class="numeri" id="numeri-lista"></ul>
+  </div>
+</section>
 
 <!-- ======================= COSA PORTARE ========================= -->
 <section class="section section--cards" id="cosa-portare">
@@ -62,9 +99,7 @@
       Domanda legittima, e ti rispondiamo subito: <em>niente</em>, va benissimo.
       Ma visto che insisti — tocca una casella e scopri cosa ne pensiamo.
     </p>
-
     <ul class="cards" id="cards"></ul>
-
     <p class="cards__hint">Ritocca la stessa casella: ogni volta ti diciamo una cosa diversa.</p>
   </div>
 </section>
@@ -77,7 +112,6 @@
       Allora smettila di pensarci. Gira la ruota e affidati al destino,
       che in fondo è la stessa strategia con cui abbiamo scelto casa.
     </p>
-
     <div class="wheel-box">
       <div class="wheel-stage">
         <div class="wheel-pointer" aria-hidden="true"></div>
@@ -99,15 +133,34 @@
   </div>
 </section>
 
+<!-- ======================== SCOMMESSE =========================== -->
+<section class="section section--bet" id="scommesse">
+  <div class="wrap wrap--narrow">
+    <h2 class="h2">Scommesse aperte</h2>
+    <p class="section__intro">
+      Il banco siamo noi, le quote sono indicative e non si vince niente.
+      Come in tutte le scommesse, in fondo.
+    </p>
+    <ul class="bets" id="bets"></ul>
+  </div>
+</section>
+
+<!-- =========================== FAQ ============================== -->
+<section class="section section--faq" id="faq">
+  <div class="wrap wrap--narrow">
+    <h2 class="h2">Domande frequenti</h2>
+    <p class="section__intro">Alcune ce le hanno già fatte. Altre le aspettiamo.</p>
+    <div class="faq" id="faq-lista"></div>
+  </div>
+</section>
+
 <!-- ============================ DOVE ============================ -->
 <section class="section section--where" id="dove">
   <div class="wrap wrap--narrow">
     <h2 class="h2">Dove siamo</h2>
     <p class="where__address" id="address">…</p>
     <p class="where__city" data-fill="citta">Sorrento</p>
-
     <ul class="where__notes" id="notes"></ul>
-
     <a class="btn btn--outline" id="map-link" href="#" target="_blank" rel="noopener noreferrer">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
       Aprimi su Maps
@@ -149,7 +202,6 @@
   </div>
 </footer>
 
-<!-- ========================= LIGHTBOX =========================== -->
 <div class="lightbox" id="lightbox" hidden>
   <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Chiudi">×</button>
   <figure class="lightbox__figure">
@@ -157,6 +209,8 @@
     <figcaption id="lightbox-cap"></figcaption>
   </figure>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="js/config.js"></script>
 <script src="js/app.js"></script>

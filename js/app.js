@@ -347,4 +347,212 @@
     });
   })();
 
+
+  /* ---------------------------------------------------------------------
+     Piccolo aiuto per costruire elementi senza innerHTML
+     ------------------------------------------------------------------- */
+  function el(tag, classe, testo) {
+    const n = document.createElement(tag);
+    if (classe) n.className = classe;
+    if (testo != null) n.textContent = testo;
+    return n;
+  }
+
+  /* ---------------------------------------------------------------------
+     LA NOSTRA STORIA — la timeline
+     ------------------------------------------------------------------- */
+  (function storia() {
+    const lista = $("#timeline");
+    if (!lista || !Array.isArray(CONFIG.storia)) return;
+
+    CONFIG.storia.forEach((tappa) => {
+      const li = el("li", "tappa");
+      li.appendChild(el("span", "tappa__quando", tappa.quando));
+      li.appendChild(el("h3", "tappa__titolo", tappa.titolo));
+      li.appendChild(el("p", "tappa__testo", tappa.testo));
+      lista.appendChild(li);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     I DUE INQUILINI
+     ------------------------------------------------------------------- */
+  (function inquilini() {
+    const box = $("#inquilini-lista");
+    if (!box || !Array.isArray(CONFIG.inquilini)) return;
+
+    CONFIG.inquilini.forEach((p) => {
+      const card = el("article", "inquilino");
+
+      const testa = el("div", "inquilino__testa");
+      const emoji = el("span", "inquilino__emoji", p.emoji);
+      emoji.setAttribute("aria-hidden", "true");
+      testa.appendChild(emoji);
+      const chi = el("div");
+      chi.appendChild(el("h3", "inquilino__nome", p.nome));
+      chi.appendChild(el("p", "inquilino__ruolo", p.ruolo));
+      testa.appendChild(chi);
+      card.appendChild(testa);
+
+      card.appendChild(el("p", "inquilino__quando", p.quando));
+      card.appendChild(el("span", "inquilino__super", "Superpotere: " + p.superpotere));
+      card.appendChild(el("p", "inquilino__avviso", p.avvertenza));
+
+      const voci = el("ul", "inquilino__voci");
+      (p.voci || []).forEach((v) => {
+        const li = el("li");
+        li.appendChild(el("span", null, v.etichetta));
+        li.appendChild(el("span", null, v.valore));
+        voci.appendChild(li);
+      });
+      card.appendChild(voci);
+
+      box.appendChild(card);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     CHI FA COSA — le barre divise a metà (o quasi)
+     ------------------------------------------------------------------- */
+  (function chiFaCosa() {
+    const lista = $("#split");
+    if (!lista || !Array.isArray(CONFIG.chiFaCosa)) return;
+
+    const lei = CONFIG.lei || "Lei";
+    const lui = CONFIG.lui || "Lui";
+
+    CONFIG.chiFaCosa.forEach((riga) => {
+      const li = el("li", riga.lei === 0 || riga.lui === 0 ? "split--speciale" : null);
+
+      const testa = el("div", "split__testa");
+      testa.appendChild(el("span", "split__cosa", riga.cosa));
+
+      const parti = [];
+      if (riga.lei > 0) parti.push(lei + " " + riga.lei + "%");
+      if (riga.lui > 0) parti.push(lui + " " + riga.lui + "%");
+      testa.appendChild(el("span", "split__quote", parti.join(" · ")));
+      li.appendChild(testa);
+
+      const barra = el("div", "split__barra");
+      barra.setAttribute("role", "img");
+      barra.setAttribute("aria-label", riga.cosa + ": " + parti.join(", "));
+      const a = el("div", "split__lei");
+      a.style.width = riga.lei + "%";
+      const b = el("div", "split__lui");
+      b.style.width = riga.lui + "%";
+      barra.appendChild(a);
+      barra.appendChild(b);
+      li.appendChild(barra);
+
+      if (riga.nota) li.appendChild(el("p", "split__nota", riga.nota));
+
+      lista.appendChild(li);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     LA CASA IN NUMERI
+     ------------------------------------------------------------------- */
+  (function numeri() {
+    const lista = $("#numeri-lista");
+    if (!lista || !Array.isArray(CONFIG.casa)) return;
+
+    CONFIG.casa.forEach((voce) => {
+      const li = el("li", "numero");
+      const e = el("span", "numero__emoji", voce.emoji);
+      e.setAttribute("aria-hidden", "true");
+      li.appendChild(e);
+      li.appendChild(el("span", "numero__n", voce.numero));
+      li.appendChild(el("span", "numero__l", voce.etichetta));
+      lista.appendChild(li);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     SCOMMESSE APERTE
+     ------------------------------------------------------------------- */
+  (function scommesse() {
+    const lista = $("#bets");
+    if (!lista || !Array.isArray(CONFIG.scommesse)) return;
+
+    CONFIG.scommesse.forEach((s) => {
+      const li = el("li", "bet");
+      li.appendChild(el("span", "bet__evento", s.evento));
+      const q = el("span", "bet__quota", s.quota);
+      q.setAttribute("aria-label", "quota " + s.quota);
+      li.appendChild(q);
+      li.appendChild(el("span", "bet__nota", s.nota));
+      lista.appendChild(li);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     DOMANDE FREQUENTI
+     ------------------------------------------------------------------- */
+  (function faq() {
+    const box = $("#faq-lista");
+    if (!box || !Array.isArray(CONFIG.faq)) return;
+
+    CONFIG.faq.forEach((voce) => {
+      const d = document.createElement("details");
+      const s = document.createElement("summary");
+      s.textContent = voce.d;
+      d.appendChild(s);
+      d.appendChild(el("p", "faq__r", voce.r));
+      box.appendChild(d);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     UOVO DI PASQUA — cinque clic sul titolo e arrivano loro
+     ------------------------------------------------------------------- */
+  (function galline() {
+    const titolo = $("#titolo");
+    const toast = $("#toast");
+    if (!titolo || !toast) return;
+
+    let clic = 0;
+    let timerToast;
+
+    titolo.addEventListener("click", () => {
+      clic++;
+      if (clic < 5) return;
+      clic = 0;
+
+      toast.textContent = "Le galline restano fuori. È la regola numero uno.";
+      toast.hidden = false;
+      clearTimeout(timerToast);
+      timerToast = setTimeout(() => { toast.hidden = true; }, 4000);
+
+      if (menoAnimazioni) return;
+
+      for (let i = 0; i < 7; i++) {
+        const g = el("span", "gallina", "🐔");
+        g.setAttribute("aria-hidden", "true");
+        g.style.top = (10 + Math.random() * 70) + "vh";
+        g.style.left = "0";
+        const durata = 2.4 + Math.random() * 2.2;
+        g.style.animationDuration = durata + "s";
+        g.style.animationDelay = (i * 0.18) + "s";
+        document.body.appendChild(g);
+        setTimeout(() => g.remove(), (durata + i * 0.18 + 0.4) * 1000);
+      }
+    });
+  })();
+
+
+  /* ---------------------------------------------------------------------
+     Le sezioni vengono costruite da JavaScript: se qualcuno apre il sito
+     con un link tipo .../#faq, il browser ha già saltato prima che il
+     contenuto esistesse. Riportiamo la pagina al punto giusto.
+     ------------------------------------------------------------------- */
+  if (location.hash) {
+    const bersaglio = document.getElementById(location.hash.slice(1));
+    if (bersaglio) {
+      const vai = () => bersaglio.scrollIntoView({ behavior: "auto", block: "start" });
+      vai();                        // subito, ora che le sezioni esistono
+      requestAnimationFrame(vai);   // e di nuovo dopo il primo disegno
+    }
+  }
+
 })();
