@@ -1,11 +1,15 @@
-Metti qui le foto, con questi nomi esatti:
+Le foto del sito. I nomi devono corrispondere a quelli scritti in js/config.js:
 
-  noi.jpg            → la vostra foto, nella sezione "Chi troverai"
+  noi.jpeg           → la vostra foto, sezione "Chi troverai"
   come-arrivare.jpg  → la salita e dove parcheggiare, sotto "Dove siamo"
   cancello.jpg       → il vostro cancello, sotto "Dove siamo"
 
-Vanno bene anche .png o .jpeg: in quel caso cambia l'estensione anche in
+Se cambi un file, tienilo sotto il megabyte: sono foto che si aprono anche
+da telefono, sotto rete mobile. Per rimpicciolirne una:
+
+  sips -s format jpeg -s formatOptions 88 -Z 1600 originale.png --out nuova.jpg
+
+Se aggiungi un file con un nome diverso, ricordati di cambiarlo anche in
 js/config.js (cerca "chiTroverai" e "fotoArrivo").
 
-Finché un file non c'è, sul sito resta un riquadro con la didascalia.
-Il sito non si rompe mai.
+Finché un file manca, sul sito resta un riquadro con la didascalia.

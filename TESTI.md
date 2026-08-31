@@ -178,7 +178,7 @@ Finché il file non c'è, al suo posto resta un riquadro con la didascalia.
 
 | Dove | Nome del file | Didascalia |
 |---|---|---|
-| Sezione "Chi troverai" | noi.jpg | Noi due. Uno dei due è quasi sempre in casa. |
+| Sezione "Chi troverai" | noi.jpeg | Noi due. Uno dei due è quasi sempre in casa. |
 | Sotto "Dove siamo" | come-arrivare.jpg | La salita da prendere, e dove lasciare la macchina. |
 | Sotto "Dove siamo" | cancello.jpg | Il nostro cancello, in fondo alla salita. |
 

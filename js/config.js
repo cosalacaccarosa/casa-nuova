@@ -168,7 +168,7 @@ const CONFIG = {
      Finche il file non c\'e, al suo posto resta un riquadro con la didascalia.
      ------------------------------------------------------------------- */
   chiTroverai: {
-    file: "noi.jpg",
+    file: "noi.jpeg",
     didascalia: "Noi due. Uno dei due è quasi sempre in casa.",
   },
 
