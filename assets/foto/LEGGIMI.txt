@@ -1,0 +1,1 @@
+Metti qui le tue foto (jpg/png), poi scrivi il nome del file in js/config.js

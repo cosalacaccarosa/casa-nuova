@@ -1,0 +1,350 @@
+/* ==========================================================================
+   app.js — la logica del sito.
+   Normalmente non serve toccare questo file: i testi stanno tutti in config.js
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const $  = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.prototype.slice.call(document.querySelectorAll(sel));
+
+  /* Decodifica i dati offuscati (indirizzo, telefoni) --------------------- */
+  function dec(b64) {
+    try {
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    } catch (e) {
+      console.warn("Dato non decodificabile:", b64);
+      return "";
+    }
+  }
+
+  const menoAnimazioni = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------------------------------------------------------------------
+     Nomi e testi semplici
+     ------------------------------------------------------------------- */
+  $$("[data-fill]").forEach((el) => {
+    const v = CONFIG[el.dataset.fill];
+    if (v) el.textContent = v;
+  });
+
+  /* ---------------------------------------------------------------------
+     COUNTDOWN
+     ------------------------------------------------------------------- */
+  (function countdown() {
+    const grid  = $("#cd-grid");
+    const label = $("#cd-label");
+    const dateP = $("#cd-date");
+    const box   = $("#countdown");
+    if (!grid) return;
+
+    const target = new Date(CONFIG.dataTrasloco + "T00:00:00");
+    if (isNaN(target)) { box.hidden = true; return; }
+
+    const mesi = ["gennaio","febbraio","marzo","aprile","maggio","giugno",
+                  "luglio","agosto","settembre","ottobre","novembre","dicembre"];
+    const dataScritta = target.getDate() + " " + mesi[target.getMonth()] + " " + target.getFullYear();
+
+    function unita(n, singolare, plurale) {
+      return '<div class="cd-unit"><span class="cd-unit__n">' + n +
+             '</span><span class="cd-unit__l">' + (n === 1 ? singolare : plurale) + "</span></div>";
+    }
+
+    function tick() {
+      const diff = target - new Date();
+
+      if (diff > 0) {
+        const s = Math.floor(diff / 1000);
+        grid.innerHTML =
+          unita(Math.floor(s / 86400),      "giorno", "giorni") +
+          unita(Math.floor(s / 3600) % 24,  "ora",    "ore") +
+          unita(Math.floor(s / 60) % 60,    "minuto", "minuti") +
+          unita(s % 60,                     "secondo","secondi");
+        label.textContent = "Traslochiamo tra";
+        dateP.textContent = (CONFIG.giornoSettimana ? CONFIG.giornoSettimana + " " : "") + dataScritta;
+      } else {
+        // Dopo il trasloco il countdown diventa un "contadiamo da"
+        const giorni = Math.floor(-diff / 86400000);
+        grid.innerHTML = unita(giorni, "giorno", "giorni");
+        label.textContent = "Conviviamo ufficialmente da";
+        dateP.textContent = "Dal " + dataScritta + " — e la porta è già aperta";
+        box.classList.add("countdown--arrivati");
+        clearInterval(timer);
+      }
+    }
+
+    tick();
+    const timer = setInterval(tick, 1000);
+  })();
+
+  /* ---------------------------------------------------------------------
+     COSA PORTARE — le card che rivelano una frase diversa a ogni tocco
+     ------------------------------------------------------------------- */
+  (function cards() {
+    const lista = $("#cards");
+    if (!lista || !Array.isArray(CONFIG.regali)) return;
+
+    CONFIG.regali.forEach((regalo, i) => {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "card";
+      btn.setAttribute("aria-describedby", "frase-" + i);
+      btn.innerHTML =
+        '<span class="card__emoji" aria-hidden="true">' + regalo.emoji + "</span>" +
+        '<span class="card__name">' + regalo.nome + "</span>" +
+        '<span class="card__phrase" id="frase-' + i + '"></span>';
+
+      const frase = btn.querySelector(".card__phrase");
+      let indice = -1;
+
+      btn.addEventListener("click", () => {
+        indice = (indice + 1) % regalo.frasi.length;
+        frase.textContent = regalo.frasi[indice];
+        btn.classList.add("card--open");
+
+        // riavvia le animazioni
+        frase.classList.remove("is-new");
+        btn.classList.remove("card--pop");
+        void btn.offsetWidth;
+        frase.classList.add("is-new");
+        btn.classList.add("card--pop");
+      });
+
+      li.appendChild(btn);
+      lista.appendChild(li);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     RUOTA DELLA FORTUNA
+     ------------------------------------------------------------------- */
+  (function ruota() {
+    const svg    = $("#wheel");
+    const bottone = $("#spin");
+    const esito  = $("#wheel-result");
+    if (!svg || !bottone) return;
+
+    const voci = CONFIG.regali || [];
+    const n = voci.length;
+    if (n < 2) { bottone.disabled = true; return; }
+
+    const R = 100;
+    const passo = 360 / n;
+    const NS = "http://www.w3.org/2000/svg";
+
+    // angolo misurato dall'alto, in senso orario
+    const punto = (gradi, raggio) => {
+      const rad = (gradi - 90) * Math.PI / 180;
+      return [raggio * Math.cos(rad), raggio * Math.sin(rad)];
+    };
+
+    voci.forEach((voce, i) => {
+      const a0 = i * passo;
+      const a1 = a0 + passo;
+      const [x0, y0] = punto(a0, R);
+      const [x1, y1] = punto(a1, R);
+
+      const spicchio = document.createElementNS(NS, "path");
+      spicchio.setAttribute("d",
+        "M 0 0 L " + x0.toFixed(2) + " " + y0.toFixed(2) +
+        " A " + R + " " + R + " 0 0 1 " + x1.toFixed(2) + " " + y1.toFixed(2) + " Z");
+      spicchio.setAttribute("fill", i % 2 ? "var(--salvia)" : "var(--terracotta)");
+      spicchio.setAttribute("stroke", "var(--carta)");
+      spicchio.setAttribute("stroke-width", "1.5");
+      svg.appendChild(spicchio);
+
+      const testo = document.createElementNS(NS, "text");
+      testo.setAttribute("transform",
+        "rotate(" + (a0 + passo / 2) + ") translate(0 -66)");
+      testo.setAttribute("text-anchor", "middle");
+      testo.setAttribute("dominant-baseline", "central");
+      testo.setAttribute("font-size", "26");
+      testo.textContent = voce.emoji;
+      svg.appendChild(testo);
+    });
+
+    // perno centrale
+    const perno = document.createElementNS(NS, "circle");
+    perno.setAttribute("r", "17");
+    perno.setAttribute("fill", "var(--carta)");
+    perno.setAttribute("stroke", "var(--inchiostro)");
+    perno.setAttribute("stroke-width", "2.5");
+    svg.appendChild(perno);
+
+    let rotazione = 0;
+    let inCorso = false;
+
+    bottone.addEventListener("click", () => {
+      if (inCorso) return;
+      inCorso = true;
+      bottone.disabled = true;
+      bottone.textContent = "La ruota sta decidendo…";
+      esito.textContent = "";
+
+      const scelto = Math.floor(Math.random() * n);
+      const centro = scelto * passo + passo / 2;
+
+      const base = rotazione + 360 * 5;
+      const extra = (((-centro - base) % 360) + 360) % 360;
+      rotazione = base + extra;
+      svg.style.transform = "rotate(" + rotazione + "deg)";
+
+      const attesa = menoAnimazioni ? 120 : 4300;
+      setTimeout(() => {
+        const voce = voci[scelto];
+        const frase = voce.frasi[Math.floor(Math.random() * voce.frasi.length)];
+        esito.innerHTML = "<strong>" + voce.emoji + " " + voce.nome + "</strong>" + frase;
+        esito.classList.remove("is-new");
+        void esito.offsetWidth;
+        esito.classList.add("is-new");
+
+        bottone.disabled = false;
+        bottone.textContent = "Gira di nuovo";
+        inCorso = false;
+      }, attesa);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     COSA NON PORTARE
+     ------------------------------------------------------------------- */
+  (function nonPortare() {
+    const lista = $("#dont");
+    if (!lista || !Array.isArray(CONFIG.nonPortare)) return;
+
+    CONFIG.nonPortare.forEach((voce) => {
+      const li = document.createElement("li");
+      li.innerHTML =
+        '<span class="dont__t">' + voce.titolo + "</span>" +
+        '<span class="dont__n">' + voce.nota + "</span>";
+      lista.appendChild(li);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     DOVE SIAMO
+     ------------------------------------------------------------------- */
+  (function dove() {
+    const indirizzo = dec(CONFIG._indirizzo);
+    const query = dec(CONFIG._mappaQuery);
+
+    const p = $("#address");
+    if (p) p.textContent = indirizzo;
+
+    const link = $("#map-link");
+    if (link && query) {
+      link.href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+    }
+
+    const note = $("#notes");
+    if (note && Array.isArray(CONFIG.comeArrivare)) {
+      // Le righe ancora da compilare non vengono mostrate ai visitatori
+      CONFIG.comeArrivare
+        .filter((riga) => riga && riga.indexOf("[DA COMPLETARE]") === -1)
+        .forEach((riga) => {
+          const li = document.createElement("li");
+          li.textContent = riga;
+          note.appendChild(li);
+        });
+    }
+  })();
+
+  /* ---------------------------------------------------------------------
+     GALLERIA + LIGHTBOX
+     ------------------------------------------------------------------- */
+  (function galleria() {
+    const lista = $("#gallery");
+    if (!lista || !Array.isArray(CONFIG.foto)) return;
+
+    const box = $("#lightbox");
+    const img = $("#lightbox-img");
+    const cap = $("#lightbox-cap");
+
+    function apri(src, testo) {
+      img.src = src;
+      img.alt = testo || "";
+      cap.textContent = testo || "";
+      box.hidden = false;
+      document.body.style.overflow = "hidden";
+      $("#lightbox-close").focus();
+    }
+    function chiudi() {
+      box.hidden = true;
+      img.src = "";
+      document.body.style.overflow = "";
+    }
+
+    $("#lightbox-close").addEventListener("click", chiudi);
+    box.addEventListener("click", (e) => { if (e.target === box) chiudi(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !box.hidden) chiudi(); });
+
+    CONFIG.foto.forEach((foto) => {
+      const li = document.createElement("li");
+
+      if (foto.file) {
+        li.className = "shot shot--photo";
+        li.tabIndex = 0;
+        li.setAttribute("role", "button");
+        const src = "assets/foto/" + foto.file;
+        const el = document.createElement("img");
+        el.src = src;
+        el.alt = foto.didascalia || "";
+        el.loading = "lazy";
+        // se il file non esiste, torna al segnaposto invece di mostrare l'icona rotta
+        el.addEventListener("error", () => {
+          li.className = "shot";
+          li.removeAttribute("role");
+          li.removeAttribute("tabindex");
+          li.innerHTML =
+            '<span class="shot__emoji" aria-hidden="true">' + (foto.emoji || "📷") + "</span>" +
+            '<span class="shot__cap">' + (foto.didascalia || "") + "</span>";
+        });
+        li.appendChild(el);
+        const c = document.createElement("span");
+        c.className = "shot__cap";
+        c.textContent = foto.didascalia || "";
+        li.appendChild(c);
+
+        li.addEventListener("click", () => apri(src, foto.didascalia));
+        li.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); apri(src, foto.didascalia); }
+        });
+      } else {
+        li.className = "shot";
+        li.innerHTML =
+          '<span class="shot__emoji" aria-hidden="true">' + (foto.emoji || "📷") + "</span>" +
+          '<span class="shot__cap">' + (foto.didascalia || "") + "</span>";
+      }
+
+      lista.appendChild(li);
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     BOTTONI WHATSAPP
+     ------------------------------------------------------------------- */
+  (function scrivici() {
+    const box = $("#rsvp");
+    if (!box || !Array.isArray(CONFIG.contatti)) return;
+
+    const testo = encodeURIComponent(CONFIG.messaggioWhatsapp || "Ciao!");
+
+    CONFIG.contatti.forEach((contatto) => {
+      const numero = dec(contatto._tel).replace(/\D/g, "");
+      if (!numero) return;
+      const a = document.createElement("a");
+      a.className = "btn btn--wa";
+      a.href = "https://wa.me/" + numero + "?text=" + testo;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.innerHTML =
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1121 11.5z"/></svg>' +
+        "Scrivi a " + contatto.nome;
+      box.appendChild(a);
+    });
+  })();
+
+})();

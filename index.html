@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- Tiene il sito fuori da Google e dagli archivi pubblici.
+     Se un giorno vuoi che sia indicizzabile, cancella le due righe qui sotto. -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+
+<title>Milena &amp; Sasà — casa nuova</title>
+<meta name="description" content="Un invito.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip" href="#cosa-portare">Salta al contenuto</a>
+
+<!-- ============================ HERO ============================ -->
+<header class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="hero__eyebrow">Notizia dell'anno</p>
+    <h1 class="hero__title">
+      <span data-fill="lei">Milena</span>
+      <span class="amp" aria-hidden="true">&amp;</span>
+      <span class="sr-only">e</span>
+      <span data-fill="lui">Sasà</span>
+    </h1>
+    <p class="hero__lead">
+      Abbiamo trovato casa. Insieme. Con un solo citofono, un solo frigorifero
+      e una quantità di scatoloni che preferiamo non quantificare.
+    </p>
+
+    <div class="countdown" id="countdown" role="status" aria-live="polite">
+      <div class="countdown__label" id="cd-label">Manca poco</div>
+      <div class="countdown__grid" id="cd-grid"></div>
+      <p class="countdown__date" id="cd-date"></p>
+    </div>
+
+    <p class="hero__invite">
+      Non ci sarà una festa con data e ora.<br>
+      <strong>La porta è aperta: venite quando volete.</strong>
+    </p>
+
+    <a class="scroll-hint" href="#cosa-portare">
+      <span>Ma cosa porto?</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14m0 0l-6-6m6 6l6-6"/></svg>
+    </a>
+  </div>
+</header>
+
+<main>
+
+<!-- ======================= COSA PORTARE ========================= -->
+<section class="section section--cards" id="cosa-portare">
+  <div class="wrap">
+    <h2 class="h2">Cosa porto?</h2>
+    <p class="section__intro">
+      Domanda legittima, e ti rispondiamo subito: <em>niente</em>, va benissimo.
+      Ma visto che insisti — tocca una casella e scopri cosa ne pensiamo.
+    </p>
+
+    <ul class="cards" id="cards"></ul>
+
+    <p class="cards__hint">Ritocca la stessa casella: ogni volta ti diciamo una cosa diversa.</p>
+  </div>
+</section>
+
+<!-- ========================== RUOTA ============================= -->
+<section class="section section--wheel" id="ruota">
+  <div class="wrap wrap--narrow">
+    <h2 class="h2">Ancora indeciso?</h2>
+    <p class="section__intro">
+      Allora smettila di pensarci. Gira la ruota e affidati al destino,
+      che in fondo è la stessa strategia con cui abbiamo scelto casa.
+    </p>
+
+    <div class="wheel-box">
+      <div class="wheel-stage">
+        <div class="wheel-pointer" aria-hidden="true"></div>
+        <svg class="wheel" id="wheel" viewBox="-110 -110 220 220" role="img"
+             aria-label="Ruota della fortuna con le cose da portare"></svg>
+      </div>
+      <button class="btn btn--primary" id="spin" type="button">Gira la ruota</button>
+      <p class="wheel-result" id="wheel-result" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== COSA NON PORTARE ====================== -->
+<section class="section section--dont" id="non-portare">
+  <div class="wrap wrap--narrow">
+    <h2 class="h2">E cosa <em>non</em> portare</h2>
+    <p class="section__intro">Diciamolo adesso, per evitare imbarazzi sulla soglia.</p>
+    <ul class="dont" id="dont"></ul>
+  </div>
+</section>
+
+<!-- ============================ DOVE ============================ -->
+<section class="section section--where" id="dove">
+  <div class="wrap wrap--narrow">
+    <h2 class="h2">Dove siamo</h2>
+    <p class="where__address" id="address">…</p>
+    <p class="where__city" data-fill="citta">Sorrento</p>
+
+    <ul class="where__notes" id="notes"></ul>
+
+    <a class="btn btn--outline" id="map-link" href="#" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 10-14 0c0 5.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      Aprimi su Maps
+    </a>
+  </div>
+</section>
+
+<!-- ========================= GALLERIA =========================== -->
+<section class="section section--gallery" id="galleria">
+  <div class="wrap">
+    <h2 class="h2">La casa, in ordine sparso</h2>
+    <p class="section__intro">Lavori in corso. Come noi, del resto.</p>
+    <ul class="gallery" id="gallery"></ul>
+  </div>
+</section>
+
+<!-- =========================== RSVP ============================= -->
+<section class="section section--rsvp" id="scrivici">
+  <div class="wrap wrap--narrow">
+    <h2 class="h2">Fatecelo sapere</h2>
+    <p class="section__intro">
+      Nessun modulo, nessuna conferma obbligatoria. Un messaggio e passi quando ti pare:
+      l'unica cosa che ci serve è sapere se mettere su il caffè.
+    </p>
+    <div class="rsvp" id="rsvp"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap wrap--narrow">
+    <p class="footer__heart" aria-hidden="true">🏡</p>
+    <p>
+      Fatto in casa da <span data-fill="lei">Milena</span> e <span data-fill="lui">Sasà</span>,
+      tra uno scatolone e l'altro.
+    </p>
+    <p class="footer__small">Ti aspettiamo davvero.</p>
+  </div>
+</footer>
+
+<!-- ========================= LIGHTBOX =========================== -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Chiudi">×</button>
+  <figure class="lightbox__figure">
+    <img id="lightbox-img" src="" alt="">
+    <figcaption id="lightbox-cap"></figcaption>
+  </figure>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
