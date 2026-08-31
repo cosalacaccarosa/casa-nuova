@@ -19,6 +19,8 @@ Sito: https://cosalacaccarosa.github.io/casa-nuova/
 |---|---|
 | Occhiello | Notizia dell'anno |
 | Nomi | Milena & Sasà |
+| Seguito del titolo | vanno a vivere insieme |
+| Titolo della scheda del browser | Milena e Sasà vanno a vivere insieme |
 
 **Frase di apertura**
 
@@ -119,7 +121,6 @@ _La ruota usa gli stessi oggetti e le stesse frasi della sezione 2._
 | Le galline | Sì, le abbiamo messe anche nella lista dei regali. Era una trappola e ci sei cascato. |
 | Un altro set di tazze |  |
 | Gli scacchi |  |
-| I cani | A meno che non si chiami Pacho. Lui resta l'unica eccezione riconosciuta. |
 | Ex, o fidanzati non approvati dalla Corte Suprema | La Corte Suprema è Milena. |
 | L'intenzione di aprire un conto corrente | Entri per un caffè, esci con un piano di risparmio. |
 | I bambini |  |

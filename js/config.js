@@ -125,7 +125,6 @@ const CONFIG = {
     { titolo: "Le galline", nota: "Sì, le abbiamo messe anche nella lista dei regali. Era una trappola e ci sei cascato." },
     { titolo: "Un altro set di tazze", nota: "" },
     { titolo: "Gli scacchi", nota: "" },
-    { titolo: "I cani", nota: "A meno che non si chiami Pacho. Lui resta l\'unica eccezione riconosciuta." },
     { titolo: "Ex, o fidanzati non approvati dalla Corte Suprema", nota: "La Corte Suprema è Milena." },
     { titolo: "L\'intenzione di aprire un conto corrente", nota: "Entri per un caffè, esci con un piano di risparmio." },
     { titolo: "I bambini", nota: "" },

@@ -46,6 +46,8 @@ push("| Cosa | Testo |");
 push("|---|---|");
 push(`| Occhiello | ${daHtml(/hero__eyebrow">([^<]+)</, "occhiello")} |`);
 push(`| Nomi | ${CONFIG.lei} & ${CONFIG.lui} |`);
+push(`| Seguito del titolo | ${daHtml(/hero__verbo">([^<]+)</, "verbo")} |`);
+push(`| Titolo della scheda del browser | ${daHtml(/<title>([^<]+)<\/title>/, "title")} |`);
 push("");
 push("**Frase di apertura**");
 push("");

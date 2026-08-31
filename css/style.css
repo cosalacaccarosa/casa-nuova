@@ -124,9 +124,22 @@ button { font: inherit; color: inherit; }
   margin-bottom: 1.2rem;
 }
 .hero__title {
-  font-size: clamp(2.8rem, 12vw, 6rem);
   margin-bottom: 1.2rem;
   text-wrap: balance;
+}
+.hero__nomi {
+  display: block;
+  font-size: clamp(2.5rem, 11vw, 5.4rem);
+  line-height: 1.05;
+}
+.hero__verbo {
+  display: block;
+  font-size: clamp(1.15rem, 4vw, 2.1rem);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--terracotta);
+  margin-top: .5rem;
+  letter-spacing: .01em;
 }
 .hero__title .amp {
   color: var(--terracotta);
