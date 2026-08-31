@@ -159,8 +159,25 @@ push(`**Sottotitolo:** ${daHtml(/id="scrivici">[\s\S]*?section__intro">([\s\S]*?
 push("");
 push("| Cosa | Testo |");
 push("|---|---|");
-CONFIG.contatti.forEach((c) => push(`| Bottone | Scrivi a ${c.nome} |`));
-push(`| Messaggio già scritto su WhatsApp | ${CONFIG.messaggioWhatsapp} |`);
+const M = CONFIG.modulo;
+push(`| Domanda 1 | ${M.campi.nome.etichetta} |`);
+push(`| — suggerimento nel campo | ${M.campi.nome.segnaposto} |`);
+push(`| Domanda 2 | ${M.campi.quando.etichetta} |`);
+push(`| — suggerimento nel campo | ${M.campi.quando.segnaposto} |`);
+push(`| Domanda 3 | ${M.campi.cibo.etichetta} |`);
+push(`| — suggerimento nel campo | ${M.campi.cibo.segnaposto} |`);
+push(`| Domanda 4 | ${M.campi.galline.etichetta} |`);
+push(`| Spunta del +1 | ${M.piuUno} |`);
+push(`| Spunta della Corte Suprema | ${M.corte} |`);
+push(`| Se la Corte non ha approvato | ${M.corteInAttesa} |`);
+push(`| Se la Corte ha approvato | ${M.corteOk} |`);
+push(`| Se manca il nome | ${M.nomeMancante} |`);
+CONFIG.contatti.forEach((c) => push(`| Bottone | ${M.invia} ${c.nome} |`));
+push(`| Prima riga del messaggio WhatsApp | ${M.aperturaMessaggio} |`);
+push("");
+push("**Reazione al numero di galline** (l'ultima vale per 4 e oltre)");
+push("");
+M.reazioniGalline.forEach((r, i) => push(`- **${i}${i === M.reazioniGalline.length - 1 ? "+" : ""}** — ${r}`));
 push("");
 
 /* ---------- 11. CHIUSURA + SEGRETO ---------- */

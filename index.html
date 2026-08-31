@@ -130,10 +130,55 @@
   <div class="wrap wrap--narrow">
     <h2 class="h2">Fatecelo sapere</h2>
     <p class="section__intro">
-      Nessun modulo, nessuna conferma obbligatoria. Un messaggio e passi quando ti pare:
-      l'unica cosa che ci serve è sapere se mettere su il caffè.
+      Va bene, un modulo c'è. È corto e le domande sono serie solo a metà:
+      l'unica cosa che ci serve davvero è sapere se mettere su il caffè.
     </p>
-    <div class="rsvp" id="rsvp"></div>
+
+    <form class="modulo" id="modulo" novalidate>
+      <div class="campo">
+        <label class="campo__l" for="m-nome" id="l-nome"></label>
+        <input class="campo__i" id="m-nome" name="nome" type="text" autocomplete="name" required>
+      </div>
+
+      <div class="campo">
+        <label class="campo__l" for="m-quando" id="l-quando"></label>
+        <input class="campo__i" id="m-quando" name="quando" type="text">
+      </div>
+
+      <div class="campo">
+        <label class="campo__l" for="m-cibo" id="l-cibo"></label>
+        <input class="campo__i" id="m-cibo" name="cibo" type="text">
+      </div>
+
+      <div class="campo campo--stretto">
+        <label class="campo__l" for="m-galline" id="l-galline"></label>
+        <input class="campo__i" id="m-galline" name="galline" type="number"
+               min="0" max="99" step="1" value="0" inputmode="numeric">
+        <p class="campo__reazione" id="m-reazione" aria-live="polite"></p>
+      </div>
+
+      <div class="spunta">
+        <input type="checkbox" id="m-piuuno" name="piuuno">
+        <label for="m-piuuno" id="l-piuuno"></label>
+      </div>
+
+      <div class="corte" id="m-corte-box" hidden>
+        <div class="spunta">
+          <input type="checkbox" id="m-corte" name="corte">
+          <label for="m-corte" id="l-corte"></label>
+        </div>
+        <p class="corte__stato" id="m-corte-stato" aria-live="polite"></p>
+      </div>
+
+      <p class="modulo__errore" id="m-errore" role="alert" hidden></p>
+
+      <div class="rsvp" id="rsvp"></div>
+
+      <p class="modulo__nota">
+        Il modulo non salva niente: prepara solo un messaggio già scritto,
+        che parte solo se lo mandi tu.
+      </p>
+    </form>
   </div>
 </section>
 

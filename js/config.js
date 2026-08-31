@@ -40,7 +40,6 @@ const CONFIG = {
     { nome: "Sasà",   _tel: "MzkzMzQyNDA3MDEx" },
     { nome: "Milena", _tel: "MzkzMzM5MzQ5NTE1" },
   ],
-  messaggioWhatsapp: "Ciao! Ho visto il sito della casa nuova 🏡 Quando posso passare a trovarvi?",
 
   /* --- COSA PORTARE ----------------------------------------------------
      Ogni oggetto ha 3 frasi. Cliccando più volte sulla stessa card ne esce
@@ -162,6 +161,36 @@ const CONFIG = {
       r: "Poche poche. Piano terra.",
     },
   ],
+
+  /* --- IL MODULO -------------------------------------------------------
+     Il sito non ha un server: il modulo non salva niente da nessuna parte.
+     Compone un messaggio WhatsApp gia scritto che l\'ospite manda a voi.
+     ------------------------------------------------------------------- */
+  modulo: {
+    campi: {
+      nome:    { etichetta: "Come ti chiami?",          segnaposto: "Nome e cognome, o solo il soprannome" },
+      quando:  { etichetta: "Quando vuoi venire?",      segnaposto: "Un sabato, la settimana prossima, quando capita…" },
+      cibo:    { etichetta: "Cosa vuoi mangiare?",      segnaposto: "Diccelo ora, non davanti al frigo aperto" },
+      galline: { etichetta: "Quante galline porti?" },
+    },
+    piuUno: "Porto un +1",
+    corte: "Confermo che il +1 è approvato dalla Corte Suprema",
+    corteInAttesa: "La Corte Suprema non si è ancora pronunciata.",
+    corteOk: "Approvazione registrata. Puoi procedere.",
+    nomeMancante: "Il nome serve, altrimenti non sappiamo chi aspettare.",
+
+    // reazione al numero di galline: l\'ultima vale per tutti i numeri più alti
+    reazioniGalline: [
+      "La scelta saggia.",
+      "Una. Coraggioso.",
+      "Anche 2. L\'avevamo detto.",
+      "Anche 3. Ci stai prendendo gusto.",
+      "A questo punto è un allevamento. Ne riparliamo di persona.",
+    ],
+
+    invia: "Manda a",
+    aperturaMessaggio: "Ciao! Ho compilato il modulo sul sito 🏡",
+  },
 
   /* --- GALLERIA --------------------------------------------------------
      Metti le tue foto dentro la cartella  assets/foto/  e poi scrivi qui

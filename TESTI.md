@@ -189,13 +189,33 @@ Le foto non ci sono ancora: al loro posto ci sono sei riquadri colorati.
 ## 8 · Fatecelo sapere
 
 **Titolo:** Fatecelo sapere
-**Sottotitolo:** Nessun modulo, nessuna conferma obbligatoria. Un messaggio e passi quando ti pare: l'unica cosa che ci serve è sapere se mettere su il caffè.
+**Sottotitolo:** Va bene, un modulo c'è. È corto e le domande sono serie solo a metà: l'unica cosa che ci serve davvero è sapere se mettere su il caffè.
 
 | Cosa | Testo |
 |---|---|
-| Bottone | Scrivi a Sasà |
-| Bottone | Scrivi a Milena |
-| Messaggio già scritto su WhatsApp | Ciao! Ho visto il sito della casa nuova 🏡 Quando posso passare a trovarvi? |
+| Domanda 1 | Come ti chiami? |
+| — suggerimento nel campo | Nome e cognome, o solo il soprannome |
+| Domanda 2 | Quando vuoi venire? |
+| — suggerimento nel campo | Un sabato, la settimana prossima, quando capita… |
+| Domanda 3 | Cosa vuoi mangiare? |
+| — suggerimento nel campo | Diccelo ora, non davanti al frigo aperto |
+| Domanda 4 | Quante galline porti? |
+| Spunta del +1 | Porto un +1 |
+| Spunta della Corte Suprema | Confermo che il +1 è approvato dalla Corte Suprema |
+| Se la Corte non ha approvato | La Corte Suprema non si è ancora pronunciata. |
+| Se la Corte ha approvato | Approvazione registrata. Puoi procedere. |
+| Se manca il nome | Il nome serve, altrimenti non sappiamo chi aspettare. |
+| Bottone | Manda a Sasà |
+| Bottone | Manda a Milena |
+| Prima riga del messaggio WhatsApp | Ciao! Ho compilato il modulo sul sito 🏡 |
+
+**Reazione al numero di galline** (l'ultima vale per 4 e oltre)
+
+- **0** — La scelta saggia.
+- **1** — Una. Coraggioso.
+- **2** — Anche 2. L'avevamo detto.
+- **3** — Anche 3. Ci stai prendendo gusto.
+- **4+** — A questo punto è un allevamento. Ne riparliamo di persona.
 
 ## 9 · Chiusura e uovo di Pasqua
 

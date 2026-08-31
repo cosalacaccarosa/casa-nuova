@@ -324,29 +324,132 @@
   })();
 
   /* ---------------------------------------------------------------------
-     BOTTONI WHATSAPP
+     IL MODULO + I BOTTONI WHATSAPP
+     Il sito e statico: non esiste un server a cui mandare i dati. Il modulo
+     compone un messaggio WhatsApp gia scritto, che parte solo se lo manda
+     l'ospite. Niente lascia il browser prima di quel momento.
      ------------------------------------------------------------------- */
-  (function scrivici() {
+  (function modulo() {
     const box = $("#rsvp");
     if (!box || !Array.isArray(CONFIG.contatti)) return;
 
-    const testo = encodeURIComponent(CONFIG.messaggioWhatsapp || "Ciao!");
+    const M = CONFIG.modulo || {};
+    const campi = M.campi || {};
 
+    const nome    = $("#m-nome");
+    const quando  = $("#m-quando");
+    const cibo    = $("#m-cibo");
+    const galline = $("#m-galline");
+    const piuUno  = $("#m-piuuno");
+    const corte   = $("#m-corte");
+    const corteBox   = $("#m-corte-box");
+    const corteStato = $("#m-corte-stato");
+    const reazione   = $("#m-reazione");
+    const errore     = $("#m-errore");
+
+    /* --- etichette prese dalla configurazione --- */
+    function etichetta(id, testo, campo) {
+      const l = $(id);
+      if (!l || !testo) return;
+      l.textContent = testo;
+      if (campo && campo.segnaposto) {
+        const input = document.getElementById(l.getAttribute("for"));
+        if (input) input.placeholder = campo.segnaposto;
+      }
+    }
+    etichetta("#l-nome",    campi.nome    && campi.nome.etichetta,    campi.nome);
+    etichetta("#l-quando",  campi.quando  && campi.quando.etichetta,  campi.quando);
+    etichetta("#l-cibo",    campi.cibo    && campi.cibo.etichetta,    campi.cibo);
+    etichetta("#l-galline", campi.galline && campi.galline.etichetta, campi.galline);
+    etichetta("#l-piuuno",  M.piuUno);
+    etichetta("#l-corte",   M.corte);
+
+    /* --- quante galline? --- */
+    function quanteGalline() {
+      const n = parseInt(galline.value, 10);
+      return isNaN(n) || n < 0 ? 0 : Math.min(n, 99);
+    }
+    function aggiornaReazione() {
+      const frasi = M.reazioniGalline || [];
+      if (!frasi.length) return;
+      const n = quanteGalline();
+      reazione.textContent = frasi[Math.min(n, frasi.length - 1)];
+    }
+    galline.addEventListener("input", aggiornaReazione);
+    aggiornaReazione();
+
+    /* --- il +1 apre la questione della Corte Suprema --- */
+    function aggiornaCorte() {
+      corteBox.hidden = !piuUno.checked;
+      if (!piuUno.checked) corte.checked = false;
+      corteStato.textContent = corte.checked ? (M.corteOk || "") : (M.corteInAttesa || "");
+      corteStato.classList.toggle("corte__stato--ok", corte.checked);
+      aggiornaLink();
+    }
+    piuUno.addEventListener("change", aggiornaCorte);
+    corte.addEventListener("change", aggiornaCorte);
+
+    /* --- il messaggio --- */
+    function componiMessaggio() {
+      const righe = [M.aperturaMessaggio || "Ciao!", ""];
+      righe.push("Nome: " + nome.value.trim());
+      if (quando.value.trim()) righe.push("Quando vengo: " + quando.value.trim());
+      if (cibo.value.trim())   righe.push("Cosa vorrei mangiare: " + cibo.value.trim());
+      righe.push("Galline al seguito: " + quanteGalline());
+      righe.push(piuUno.checked
+        ? "+1: sì, e la Corte Suprema ha approvato"
+        : "+1: no, vengo da solo");
+      return righe.join("\n");
+    }
+
+    function problema() {
+      if (!nome.value.trim()) return M.nomeMancante || "Manca il nome.";
+      if (piuUno.checked && !corte.checked) return M.corteInAttesa || "Manca l'approvazione.";
+      return null;
+    }
+
+    /* --- i bottoni --- */
+    const bottoni = [];
     CONFIG.contatti.forEach((contatto) => {
       const numero = dec(contatto._tel).replace(/\D/g, "");
       if (!numero) return;
       const a = document.createElement("a");
       a.className = "btn btn--wa";
-      a.href = "https://wa.me/" + numero + "?text=" + testo;
       a.target = "_blank";
       a.rel = "noopener noreferrer";
+      a.dataset.numero = numero;
       a.innerHTML =
         '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 01-12.6 7.3L3 20.5l1.8-5.2A8.4 8.4 0 1121 11.5z"/></svg>' +
-        "Scrivi a " + contatto.nome;
+        (M.invia || "Manda a") + " " + contatto.nome;
+
+      a.addEventListener("click", (e) => {
+        const p = problema();
+        if (!p) { errore.hidden = true; return; }   // link normale, parte WhatsApp
+        e.preventDefault();
+        errore.textContent = p;
+        errore.hidden = false;
+        (nome.value.trim() ? corte : nome).focus();
+      });
+
+      bottoni.push(a);
       box.appendChild(a);
     });
-  })();
 
+    function aggiornaLink() {
+      const testo = encodeURIComponent(componiMessaggio());
+      const bloccato = problema() !== null;
+      bottoni.forEach((a) => {
+        a.href = "https://wa.me/" + a.dataset.numero + "?text=" + testo;
+        a.classList.toggle("btn--bloccato", bloccato);
+        a.setAttribute("aria-disabled", bloccato ? "true" : "false");
+      });
+      if (!bloccato) errore.hidden = true;
+    }
+
+    $("#modulo").addEventListener("input", aggiornaLink);
+    $("#modulo").addEventListener("submit", (e) => e.preventDefault());
+    aggiornaCorte();
+  })();
 
   /* ---------------------------------------------------------------------
      Piccolo aiuto per costruire elementi senza innerHTML
