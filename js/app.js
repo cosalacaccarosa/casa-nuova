@@ -47,9 +47,21 @@
                   "luglio","agosto","settembre","ottobre","novembre","dicembre"];
     const dataScritta = target.getDate() + " " + mesi[target.getMonth()] + " " + target.getFullYear();
 
+    let precedenti = [];
     function unita(n, singolare, plurale) {
       return '<div class="cd-unit"><span class="cd-unit__n">' + n +
              '</span><span class="cd-unit__l">' + (n === 1 ? singolare : plurale) + "</span></div>";
+    }
+
+    // evidenzia solo le cifre che sono davvero cambiate
+    function segnalaCambi(valori) {
+      const unita = grid.querySelectorAll(".cd-unit");
+      valori.forEach((v, i) => {
+        if (precedenti[i] !== undefined && precedenti[i] !== v && unita[i]) {
+          unita[i].classList.add("cd-unit--cambia");
+        }
+      });
+      precedenti = valori;
     }
 
     function tick() {
@@ -57,11 +69,18 @@
 
       if (diff > 0) {
         const s = Math.floor(diff / 1000);
+        const valori = [
+          Math.floor(s / 86400),
+          Math.floor(s / 3600) % 24,
+          Math.floor(s / 60) % 60,
+          s % 60,
+        ];
         grid.innerHTML =
-          unita(Math.floor(s / 86400),      "giorno", "giorni") +
-          unita(Math.floor(s / 3600) % 24,  "ora",    "ore") +
-          unita(Math.floor(s / 60) % 60,    "minuto", "minuti") +
-          unita(s % 60,                     "secondo","secondi");
+          unita(valori[0], "giorno", "giorni") +
+          unita(valori[1], "ora",    "ore") +
+          unita(valori[2], "minuto", "minuti") +
+          unita(valori[3], "secondo","secondi");
+        segnalaCambi(valori);
         label.textContent = "Traslochiamo tra";
         dateP.textContent = (CONFIG.giornoSettimana ? CONFIG.giornoSettimana + " " : "") + dataScritta;
       } else {
@@ -183,6 +202,7 @@
       bottone.disabled = true;
       bottone.textContent = "La ruota sta decidendo…";
       esito.textContent = "";
+      svg.parentElement.classList.add("wheel-stage--gira");
 
       const scelto = Math.floor(Math.random() * n);
       const centro = scelto * passo + passo / 2;
@@ -201,9 +221,13 @@
         void esito.offsetWidth;
         esito.classList.add("is-new");
 
+        svg.parentElement.classList.remove("wheel-stage--gira");
         bottone.disabled = false;
         bottone.textContent = "Gira di nuovo";
         inCorso = false;
+
+        // se il destino sceglie la gallina, la gallina arriva
+        if (/gallin/i.test(voce.nome)) Galline.sbircia();
       }, attesa);
     });
   })();
@@ -243,10 +267,21 @@
     if (note && Array.isArray(CONFIG.comeArrivare)) {
       // Le righe ancora da compilare non vengono mostrate ai visitatori
       CONFIG.comeArrivare
-        .filter((riga) => riga && riga.indexOf("[DA COMPLETARE]") === -1)
-        .forEach((riga) => {
+        // una riga puo essere una stringa oppure { icona, testo }
+        .map((r) => (typeof r === "string" ? { icona: "", testo: r } : r))
+        .filter((r) => r && r.testo && r.testo.indexOf("[DA COMPLETARE]") === -1)
+        .forEach((r) => {
           const li = document.createElement("li");
-          li.textContent = riga;
+          if (r.icona) {
+            const i = document.createElement("span");
+            i.className = "where__nota-icona";
+            i.setAttribute("aria-hidden", "true");
+            i.textContent = r.icona;
+            li.appendChild(i);
+          }
+          const t = document.createElement("span");
+          t.textContent = r.testo;
+          li.appendChild(t);
           note.appendChild(li);
         });
     }
@@ -479,9 +514,74 @@
   })();
 
   /* ---------------------------------------------------------------------
-     UOVO DI PASQUA — cinque clic sul titolo e arrivano loro
+     LE GALLINE
+     Un unico posto da cui escono tutte: l'uovo di Pasqua, il modulo,
+     la card della gallina e quella che passa ogni tanto per conto suo.
      ------------------------------------------------------------------- */
-  (function galline() {
+  const Galline = (function () {
+    const conf = CONFIG.galline || {};
+    let vive = 0;                 // non più di dodici alla volta, per non impallare il telefono
+    const MASSIMO = 12;
+
+    function libera(quante, tipo, ritardoBase) {
+      if (menoAnimazioni || conf.attive === false) return;
+      const n = Math.min(quante, MASSIMO - vive);
+      for (let i = 0; i < n; i++) {
+        const g = el("span", "gallina gallina--" + tipo, "🐔");
+        g.setAttribute("aria-hidden", "true");
+
+        let durata;
+        if (tipo === "sbircia") {
+          durata = 3.2;
+          g.style.top = (15 + Math.random() * 55) + "vh";
+        } else if (tipo === "passeggia") {
+          durata = 7 + Math.random() * 4;
+          g.style.animationDuration = durata + "s, .5s";
+        } else {
+          durata = 2.4 + Math.random() * 2.2;
+          g.style.top = (10 + Math.random() * 70) + "vh";
+          g.style.left = "0";
+          g.style.animationDuration = durata + "s";
+        }
+
+        const ritardo = (ritardoBase || 0) + i * 0.18;
+        if (tipo !== "passeggia") g.style.animationDelay = ritardo + "s";
+
+        document.body.appendChild(g);
+        vive++;
+        setTimeout(() => { g.remove(); vive--; }, (durata + ritardo + 0.5) * 1000);
+      }
+    }
+
+    return {
+      corrono:    (n, ritardo) => libera(n, "corre", ritardo),
+      passeggia:  ()           => libera(1, "passeggia"),
+      sbircia:    ()           => libera(1, "sbircia"),
+    };
+  })();
+
+  /* --- ogni tanto ne passa una, senza motivo --- */
+  (function gallinaDiPassaggio() {
+    const conf = CONFIG.galline || {};
+    if (menoAnimazioni || conf.attive === false) return;
+
+    const [min, max] = conf.ogniQuantiSecondi || [30, 70];
+
+    function prossima() {
+      const attesa = (min + Math.random() * (max - min)) * 1000;
+      setTimeout(() => {
+        // niente galline mentre la scheda è in secondo piano: non le vedrebbe nessuno
+        if (!document.hidden) {
+          Math.random() < 0.65 ? Galline.passeggia() : Galline.sbircia();
+        }
+        prossima();
+      }, attesa);
+    }
+    prossima();
+  })();
+
+  /* --- cinque clic sul titolo e arrivano tutte insieme --- */
+  (function uovoDiPasqua() {
     const titolo = $("#titolo");
     const toast = $("#toast");
     if (!titolo || !toast) return;
@@ -494,27 +594,87 @@
       if (clic < 5) return;
       clic = 0;
 
-      toast.textContent = "Le galline restano fuori. È la regola numero uno.";
+      const conf = CONFIG.galline || {};
+      toast.textContent = conf.messaggioSegreto || "Le galline restano fuori.";
       toast.hidden = false;
       clearTimeout(timerToast);
       timerToast = setTimeout(() => { toast.hidden = true; }, 4000);
 
-      if (menoAnimazioni) return;
-
-      for (let i = 0; i < 7; i++) {
-        const g = el("span", "gallina", "🐔");
-        g.setAttribute("aria-hidden", "true");
-        g.style.top = (10 + Math.random() * 70) + "vh";
-        g.style.left = "0";
-        const durata = 2.4 + Math.random() * 2.2;
-        g.style.animationDuration = durata + "s";
-        g.style.animationDelay = (i * 0.18) + "s";
-        document.body.appendChild(g);
-        setTimeout(() => g.remove(), (durata + i * 0.18 + 0.4) * 1000);
-      }
+      Galline.corrono(7);
     });
   })();
 
+  /* --- la card della gallina ne fa uscire una --- */
+  (function gallinaDallaCard() {
+    $$(".card").forEach((card) => {
+      const nome = card.querySelector(".card__name");
+      if (!nome || !/gallin/i.test(nome.textContent)) return;
+      card.addEventListener("click", () => Galline.sbircia());
+    });
+  })();
+
+  /* --- il modulo: quante ne dichiari, tante ne escono --- */
+  (function gallineDalModulo() {
+    const campo = $("#m-galline");
+    if (!campo) return;
+    let ultimo = 0;
+    campo.addEventListener("input", () => {
+      const n = Math.max(0, Math.min(parseInt(campo.value, 10) || 0, 12));
+      if (n > ultimo) Galline.corrono(n - ultimo);
+      ultimo = n;
+    });
+  })();
+
+  /* ---------------------------------------------------------------------
+     COMPARSA MENTRE SI SCORRE
+     Le sezioni entrano scivolando invece di essere gia lì.
+     ------------------------------------------------------------------- */
+  (function comparse() {
+    if (menoAnimazioni || !("IntersectionObserver" in window)) return;
+
+    // gruppi di elementi che entrano a scalare, uno dopo l'altro
+    const gruppi = [
+      ".card",
+      ".dont li",
+      ".faq details",
+      ".shot",
+      ".where__notes li",
+      ".modulo .campo",
+    ];
+
+    const daAnimare = [];
+    $$("main .h2, main .section__intro, .wheel-box, .where__address, .where__city, #map-link")
+      .forEach((e) => daAnimare.push([e, 0]));
+    gruppi.forEach((sel) => {
+      $$(sel).forEach((e, i) => daAnimare.push([e, Math.min(i, 7) * 60]));
+    });
+
+    daAnimare.forEach(([e, ritardo]) => {
+      e.classList.add("appare");
+      e.style.setProperty("--ritardo", ritardo + "ms");
+    });
+
+    const osservatore = new IntersectionObserver((voci) => {
+      voci.forEach((v) => {
+        if (!v.isIntersecting) return;
+        v.target.classList.add("appare--visibile");
+        osservatore.unobserve(v.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.06 });
+
+    daAnimare.forEach(([e]) => osservatore.observe(e));
+
+    // Rete di sicurezza: se dopo qualche secondo non si e mostrato NIENTE,
+    // vuol dire che l'osservatore non sta funzionando. In quel caso meglio
+    // rinunciare all'effetto che lasciare la pagina vuota.
+    setTimeout(() => {
+      if (document.querySelector(".appare--visibile")) return;
+      daAnimare.forEach(([e]) => {
+        e.style.transitionDuration = "0ms";
+        e.classList.add("appare--visibile");
+      });
+    }, 2500);
+  })();
 
   /* ---------------------------------------------------------------------
      Le sezioni vengono costruite da JavaScript: se qualcuno apre il sito

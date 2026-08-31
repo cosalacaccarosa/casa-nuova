@@ -164,10 +164,10 @@ R. Poche poche. Piano terra.
 |---|---|
 | Indirizzo | Via Priora, 1 |
 | Città | 80067 Sorrento (NA) |
-| Indicazione 1 | Piano terra: nessuna scala da fare, nessun ascensore da aspettare. |
-| Indicazione 2 | Zona collinare, cancello elettrico. |
-| Indicazione 3 | Citofono numero 3. |
-| Indicazione 4 | In macchina: conviene parcheggiare dalle parti del ristorante Il Borgo. |
+| Indicazione 1 | 🚪 Piano terra: nessuna scala da fare, nessun ascensore da aspettare. |
+| Indicazione 2 | 🌿 Zona collinare, cancello elettrico. |
+| Indicazione 3 | 🔔 Citofono numero 3. |
+| Indicazione 4 | 🚗 In macchina: conviene parcheggiare dalle parti del ristorante Il Borgo. |
 | Bottone | Aprimi su Maps |
 
 ## 7 · Galleria
@@ -217,13 +217,24 @@ Le foto non ci sono ancora: al loro posto ci sono sei riquadri colorati.
 - **3** — Anche 3. Ci stai prendendo gusto.
 - **4+** — A questo punto è un allevamento. Ne riparliamo di persona.
 
-## 9 · Chiusura e uovo di Pasqua
+## 9 · Le galline
+
+Ogni tanto una gallina attraversa lo schermo da sola. Ne escono anche
+cliccando la card della gallina, girando la ruota, scrivendo un numero
+nel modulo, o cliccando cinque volte sul titolo.
+
+| Cosa | Valore |
+|---|---|
+| Galline attive | sì |
+| Ne passa una ogni | da 30 a 70 secondi |
+| Messaggio dei cinque clic | Le galline restano fuori. È la regola numero uno. |
+
+## 10 · Chiusura
 
 | Cosa | Testo |
 |---|---|
 | Piè di pagina | Fatto in casa da Milena e Sasà. |
 | Ultima riga | Ti aspettiamo davvero. |
-| Cinque clic sul titolo | Le galline restano fuori. È la regola numero uno. |
 
 ---
 

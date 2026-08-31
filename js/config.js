@@ -29,10 +29,10 @@ const CONFIG = {
 
   // Indicazioni pratiche. Cancella le righe che non ti servono.
   comeArrivare: [
-    "Piano terra: nessuna scala da fare, nessun ascensore da aspettare.",
-    "Zona collinare, cancello elettrico.",
-    "Citofono numero 3.",
-    "In macchina: conviene parcheggiare dalle parti del ristorante Il Borgo.",
+    { icona: "🚪", testo: "Piano terra: nessuna scala da fare, nessun ascensore da aspettare." },
+    { icona: "🌿", testo: "Zona collinare, cancello elettrico." },
+    { icona: "🔔", testo: "Citofono numero 3." },
+    { icona: "🚗", testo: "In macchina: conviene parcheggiare dalle parti del ristorante Il Borgo." },
   ],
 
   /* --- CONTATTI WHATSAPP ----------------------------------------------- */
@@ -161,6 +161,16 @@ const CONFIG = {
       r: "Poche poche. Piano terra.",
     },
   ],
+
+  /* --- LE GALLINE ------------------------------------------------------
+     Ogni tanto una gallina attraversa lo schermo. Non fa niente, passa.
+     Metti  attive: false  per farle sparire tutte.
+     ------------------------------------------------------------------- */
+  galline: {
+    attive: true,
+    ogniQuantiSecondi: [30, 70],   // ne passa una a intervalli casuali in questo range
+    messaggioSegreto: "Le galline restano fuori. È la regola numero uno.",
+  },
 
   /* --- IL MODULO -------------------------------------------------------
      Il sito non ha un server: il modulo non salva niente da nessuna parte.

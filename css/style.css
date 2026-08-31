@@ -239,7 +239,30 @@ button { font: inherit; color: inherit; }
 }
 .card:hover { transform: translateY(-4px); box-shadow: var(--ombra-alta); border-color: color-mix(in srgb, var(--terracotta) 40%, transparent); }
 .card:active { transform: translateY(-1px); }
-.card__emoji { font-size: 2.1rem; line-height: 1; }
+.card__emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+  width: 3.1rem;
+  height: 3.1rem;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--terracotta) 11%, transparent);
+  transition: background var(--transizione), transform var(--transizione), rotate var(--transizione);
+}
+.card:hover .card__emoji {
+  background: color-mix(in srgb, var(--terracotta) 20%, transparent);
+  transform: scale(1.08);
+  rotate: -6deg;
+}
+.card--open .card__emoji { background: color-mix(in srgb, var(--terracotta) 24%, transparent); }
+.card--pop .card__emoji { animation: sussulto 520ms cubic-bezier(.34,1.56,.64,1); }
+@keyframes sussulto {
+  0%   { transform: scale(1) rotate(0); }
+  35%  { transform: scale(1.22) rotate(-12deg); }
+  65%  { transform: scale(.96) rotate(7deg); }
+  100% { transform: scale(1) rotate(0); }
+}
 .card__name { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
 .card__phrase {
   font-size: .93rem;
@@ -361,9 +384,19 @@ button { font: inherit; color: inherit; }
   color: var(--inchiostro-soft);
   font-size: .95rem;
 }
-.where__notes li { padding-left: 1.4rem; position: relative; }
-.where__notes li::before {
-  content: "•"; position: absolute; left: .3rem; color: var(--salvia); font-weight: 700;
+.where__notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+}
+.where__nota-icona {
+  flex: 0 0 auto;
+  width: 2rem; height: 2rem;
+  display: grid; place-content: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--salvia) 20%, transparent);
+  font-size: 1rem;
+  line-height: 1;
 }
 
 /* --- galleria --------------------------------------------------------- */
@@ -387,7 +420,16 @@ button { font: inherit; color: inherit; }
 .shot img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
 .shot--photo { cursor: zoom-in; }
 .shot--photo:hover { transform: scale(1.02); box-shadow: var(--ombra-alta); }
-.shot__emoji { font-size: 1.9rem; opacity: .75; }
+.shot__emoji {
+  font-size: 2.4rem;
+  width: 4.2rem; height: 4.2rem;
+  display: grid; place-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,.42);
+  box-shadow: 0 6px 16px -8px rgba(43,38,34,.4);
+  transition: transform var(--transizione);
+}
+.shot:not(.shot--photo):hover .shot__emoji { transform: translateY(-4px) scale(1.06); }
 .shot__cap { font-size: .85rem; color: var(--inchiostro-soft); font-style: italic; }
 .shot--photo .shot__cap {
   position: absolute; inset: auto 0 0 0; z-index: 1;
@@ -596,6 +638,99 @@ main > .section:nth-of-type(odd) { background: var(--crema-2); }
   to   { transform: translateX(115vw) rotate(8deg); }
 }
 
+/* --- comparsa mentre si scorre ---------------------------------------- */
+.appare {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 620ms cubic-bezier(.22,.61,.36,1),
+              transform 620ms cubic-bezier(.22,.61,.36,1);
+  transition-delay: var(--ritardo, 0ms);
+}
+.appare--visibile { opacity: 1; transform: none; }
+
+/* --- micro-animazioni ------------------------------------------------- */
+.hero__title { animation: entrata 900ms cubic-bezier(.22,.61,.36,1) both; }
+.hero__eyebrow { animation: entrata 700ms cubic-bezier(.22,.61,.36,1) both; }
+.hero__lead { animation: entrata 900ms 120ms cubic-bezier(.22,.61,.36,1) both; }
+.countdown { animation: entrata 900ms 240ms cubic-bezier(.22,.61,.36,1) both; }
+@keyframes entrata { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+.hero__title .amp { display: inline-block; transition: rotate 400ms cubic-bezier(.34,1.56,.64,1); }
+.hero__title:hover .amp { rotate: -12deg; }
+
+/* il secondo che scatta */
+.cd-unit__n { transition: opacity 160ms ease; }
+.cd-unit--cambia .cd-unit__n { animation: scatto 380ms ease; }
+@keyframes scatto {
+  0%   { opacity: .25; transform: translateY(-5px); }
+  100% { opacity: 1; transform: none; }
+}
+
+.btn:active { transform: translateY(1px) scale(.985); }
+
+/* le voci di "cosa non portare" entrano una dopo l'altra */
+.dont li { transition: transform var(--transizione), border-left-width var(--transizione); }
+.dont li:hover { border-left-width: 7px; }
+
+/* la risposta della FAQ scivola invece di apparire di colpo */
+.faq details[open] .faq__r { animation: apri 320ms cubic-bezier(.22,.61,.36,1) both; }
+@keyframes apri { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* il puntatore della ruota trema mentre gira */
+.wheel-stage--gira .wheel-pointer { animation: tremolio 110ms linear infinite; }
+@keyframes tremolio { 0%,100% { rotate: -3deg; } 50% { rotate: 3deg; } }
+
+/* la spunta che si accende */
+.spunta input:checked { animation: spunta 340ms cubic-bezier(.34,1.56,.64,1); }
+@keyframes spunta { 0% { transform: scale(1); } 45% { transform: scale(1.22); } 100% { transform: scale(1); } }
+
+/* --- le galline ------------------------------------------------------- */
+.gallina {
+  position: fixed;
+  z-index: 94;
+  font-size: 2.4rem;
+  pointer-events: none;
+  will-change: transform;
+  filter: drop-shadow(0 6px 8px rgba(43,38,34,.25));
+}
+
+/* quella dell'uovo di Pasqua: sfreccia */
+.gallina--corre { animation: attraversa linear forwards; }
+@keyframes attraversa {
+  from { transform: translateX(-15vw) rotate(-8deg); }
+  to   { transform: translateX(115vw) rotate(8deg); }
+}
+
+/* quella di passaggio: cammina in basso, beccando */
+.gallina--passeggia {
+  bottom: 8px;
+  font-size: 2rem;
+  animation: cammina linear forwards, becca .5s ease-in-out infinite;
+}
+@keyframes cammina {
+  from { transform: translateX(-14vw); }
+  to   { transform: translateX(114vw); }
+}
+@keyframes becca {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50%      { translate: 0 -5px; rotate: -7deg; }
+}
+
+/* quella che sbircia da destra e si ritira */
+.gallina--sbircia {
+  right: 0;
+  font-size: 2.6rem;
+  animation: sbircia 3.2s cubic-bezier(.34,1.4,.64,1) forwards;
+}
+@keyframes sbircia {
+  0%   { transform: translateX(110%) scaleX(-1); }
+  18%  { transform: translateX(-6%)  scaleX(-1); }
+  30%  { transform: translateX(2%)   scaleX(-1) rotate(-6deg); }
+  45%  { transform: translateX(-6%)  scaleX(-1) rotate(4deg); }
+  78%  { transform: translateX(-6%)  scaleX(-1); }
+  100% { transform: translateX(110%) scaleX(-1); }
+}
+
 /* --- accessibilità: animazioni ridotte -------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -605,4 +740,6 @@ main > .section:nth-of-type(odd) { background: var(--crema-2); }
     transition-duration: .01ms !important;
   }
   .wheel { transition: none !important; }
+  .appare { opacity: 1 !important; transform: none !important; }
+  .gallina { display: none !important; }
 }

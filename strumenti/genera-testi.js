@@ -134,7 +134,10 @@ push("| Cosa | Testo |");
 push("|---|---|");
 push(`| Indirizzo | ${Buffer.from(CONFIG._indirizzo, "base64").toString("utf8")} |`);
 push(`| Città | ${CONFIG.citta} |`);
-CONFIG.comeArrivare.forEach((r, i) => push(`| Indicazione ${i + 1} | ${r} |`));
+CONFIG.comeArrivare.forEach((r, i) => {
+  const voce = typeof r === "string" ? { icona: "", testo: r } : r;
+  push(`| Indicazione ${i + 1} | ${voce.icona} ${voce.testo} |`);
+});
 push(`| Bottone | ${daHtml(/id="map-link"[^>]*>[\s\S]*?<\/svg>\s*([^<]+)</, "maps")} |`);
 push("");
 
@@ -181,13 +184,25 @@ M.reazioniGalline.forEach((r, i) => push(`- **${i}${i === M.reazioniGalline.leng
 push("");
 
 /* ---------- 11. CHIUSURA + SEGRETO ---------- */
-push("## 9 · Chiusura e uovo di Pasqua");
+push("## 9 · Le galline");
+push("");
+push("Ogni tanto una gallina attraversa lo schermo da sola. Ne escono anche");
+push("cliccando la card della gallina, girando la ruota, scrivendo un numero");
+push("nel modulo, o cliccando cinque volte sul titolo.");
+push("");
+push("| Cosa | Valore |");
+push("|---|---|");
+push(`| Galline attive | ${CONFIG.galline.attive ? "sì" : "no"} |`);
+push(`| Ne passa una ogni | da ${CONFIG.galline.ogniQuantiSecondi[0]} a ${CONFIG.galline.ogniQuantiSecondi[1]} secondi |`);
+push(`| Messaggio dei cinque clic | ${CONFIG.galline.messaggioSegreto} |`);
+push("");
+
+push("## 10 · Chiusura");
 push("");
 push("| Cosa | Testo |");
 push("|---|---|");
 push(`| Piè di pagina | ${daHtml(/<p>\s*(Fatto in casa[\s\S]*?)<\/p>/, "footer").replace(/\s+/g, " ")} |`);
 push(`| Ultima riga | ${daHtml(/footer__small">([^<]+)</, "footer small")} |`);
-push(`| Cinque clic sul titolo | ${daFile(app, /toast\.textContent = "([^"]+)"/, "toast")} |`);
 push("");
 push("---");
 push("");
