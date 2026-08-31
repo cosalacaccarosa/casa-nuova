@@ -85,3 +85,11 @@ python3 -m http.server 8000
 ```
 
 e apri `http://localhost:8000`.
+
+## Modificare i testi
+
+Tutti i testi del sito sono raccolti in [TESTI.md](TESTI.md), rigenerabile con:
+
+```bash
+node strumenti/genera-testi.js
+```
