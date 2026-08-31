@@ -437,12 +437,6 @@ button { font: inherit; color: inherit; }
 /* --- alternanza automatica degli sfondi ------------------------------- */
 main > .section:nth-of-type(odd) { background: var(--crema-2); }
 
-.h3 {
-  font-family: var(--serif);
-  font-size: clamp(1.4rem, 4vw, 1.9rem);
-  margin: 3.5rem 0 1.5rem;
-}
-
 /* --- lo zerbino ------------------------------------------------------- */
 .zerbino-box { margin: 3rem auto 0; max-width: 420px; }
 .zerbino {
@@ -470,36 +464,6 @@ main > .section:nth-of-type(odd) { background: var(--crema-2); }
   color: #F6E7D4;
   text-shadow: 0 1px 0 rgba(0,0,0,.5);
 }
-.zerbino__nota {
-  margin: 1.4rem 0 0;
-  font-size: .85rem;
-  font-style: italic;
-  color: var(--inchiostro-soft);
-  text-wrap: pretty;
-}
-
-/* --- timeline --------------------------------------------------------- */
-.timeline { position: relative; padding-left: 2rem; counter-reset: tappa; }
-.timeline::before {
-  content: ""; position: absolute; left: 6px; top: .6rem; bottom: .6rem;
-  width: 2px; background: linear-gradient(var(--terracotta), var(--salvia));
-  opacity: .45;
-}
-.tappa { position: relative; padding-bottom: 2.4rem; }
-.tappa:last-child { padding-bottom: 0; }
-.tappa::before {
-  content: ""; position: absolute; left: -2rem; top: .55rem;
-  width: 14px; height: 14px; border-radius: 50%;
-  background: var(--carta); border: 3px solid var(--terracotta);
-}
-.tappa:last-child::before { border-color: var(--salvia); background: var(--salvia); }
-.tappa__quando {
-  display: inline-block;
-  font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--terracotta); margin-bottom: .35rem;
-}
-.tappa__titolo { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin-bottom: .3rem; }
-.tappa__testo { color: var(--inchiostro-soft); font-size: .97rem; margin: 0; text-wrap: pretty; }
 
 /* --- i due inquilini -------------------------------------------------- */
 .inquilini {
@@ -546,47 +510,6 @@ main > .section:nth-of-type(odd) { background: var(--crema-2); }
 .inquilino__voci li:last-child { border-bottom: 0; padding-bottom: 0; }
 .inquilino__voci span:first-child { color: var(--inchiostro-soft); }
 .inquilino__voci span:last-child { font-weight: 700; color: var(--terracotta); text-align: right; }
-
-/* --- chi fa cosa ------------------------------------------------------ */
-.split { display: grid; gap: 1.3rem; max-width: 640px; }
-.split__testa {
-  display: flex; justify-content: space-between; align-items: baseline;
-  gap: 1rem; margin-bottom: .45rem;
-}
-.split__cosa { font-weight: 600; font-size: .97rem; }
-.split__quote { font-size: .78rem; color: var(--inchiostro-soft); font-variant-numeric: tabular-nums; }
-.split__barra {
-  display: flex; height: 12px; border-radius: 999px; overflow: hidden;
-  background: var(--bordo);
-}
-.split__lei { background: var(--salvia); }
-.split__lui { background: var(--terracotta); }
-.split__nota { font-size: .82rem; font-style: italic; color: var(--inchiostro-soft); margin: .45rem 0 0; }
-.split--speciale .split__cosa { color: var(--terracotta); }
-
-/* --- la casa in numeri ------------------------------------------------ */
-.numeri {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  gap: 1rem;
-}
-.numero {
-  background: var(--carta);
-  border: 1px solid var(--bordo);
-  border-radius: var(--raggio);
-  padding: 1.6rem 1.2rem;
-  text-align: center;
-  box-shadow: var(--ombra);
-}
-.numero__emoji { font-size: 1.6rem; display: block; margin-bottom: .5rem; }
-.numero__n {
-  display: block; font-family: var(--serif);
-  font-size: clamp(2.4rem, 8vw, 3.2rem); line-height: 1; color: var(--terracotta);
-}
-.numero__l {
-  display: block; font-size: .84rem; color: var(--inchiostro-soft);
-  margin-top: .7rem; text-wrap: pretty;
-}
 
 /* --- scommesse -------------------------------------------------------- */
 .bets { display: grid; gap: .8rem; }

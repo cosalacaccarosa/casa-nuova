@@ -359,22 +359,6 @@
   }
 
   /* ---------------------------------------------------------------------
-     LA NOSTRA STORIA — la timeline
-     ------------------------------------------------------------------- */
-  (function storia() {
-    const lista = $("#timeline");
-    if (!lista || !Array.isArray(CONFIG.storia)) return;
-
-    CONFIG.storia.forEach((tappa) => {
-      const li = el("li", "tappa");
-      li.appendChild(el("span", "tappa__quando", tappa.quando));
-      li.appendChild(el("h3", "tappa__titolo", tappa.titolo));
-      li.appendChild(el("p", "tappa__testo", tappa.testo));
-      lista.appendChild(li);
-    });
-  })();
-
-  /* ---------------------------------------------------------------------
      I DUE INQUILINI
      ------------------------------------------------------------------- */
   (function inquilini() {
@@ -408,63 +392,6 @@
       card.appendChild(voci);
 
       box.appendChild(card);
-    });
-  })();
-
-  /* ---------------------------------------------------------------------
-     CHI FA COSA — le barre divise a metà (o quasi)
-     ------------------------------------------------------------------- */
-  (function chiFaCosa() {
-    const lista = $("#split");
-    if (!lista || !Array.isArray(CONFIG.chiFaCosa)) return;
-
-    const lei = CONFIG.lei || "Lei";
-    const lui = CONFIG.lui || "Lui";
-
-    CONFIG.chiFaCosa.forEach((riga) => {
-      const li = el("li", riga.lei === 0 || riga.lui === 0 ? "split--speciale" : null);
-
-      const testa = el("div", "split__testa");
-      testa.appendChild(el("span", "split__cosa", riga.cosa));
-
-      const parti = [];
-      if (riga.lei > 0) parti.push(lei + " " + riga.lei + "%");
-      if (riga.lui > 0) parti.push(lui + " " + riga.lui + "%");
-      testa.appendChild(el("span", "split__quote", parti.join(" · ")));
-      li.appendChild(testa);
-
-      const barra = el("div", "split__barra");
-      barra.setAttribute("role", "img");
-      barra.setAttribute("aria-label", riga.cosa + ": " + parti.join(", "));
-      const a = el("div", "split__lei");
-      a.style.width = riga.lei + "%";
-      const b = el("div", "split__lui");
-      b.style.width = riga.lui + "%";
-      barra.appendChild(a);
-      barra.appendChild(b);
-      li.appendChild(barra);
-
-      if (riga.nota) li.appendChild(el("p", "split__nota", riga.nota));
-
-      lista.appendChild(li);
-    });
-  })();
-
-  /* ---------------------------------------------------------------------
-     LA CASA IN NUMERI
-     ------------------------------------------------------------------- */
-  (function numeri() {
-    const lista = $("#numeri-lista");
-    if (!lista || !Array.isArray(CONFIG.casa)) return;
-
-    CONFIG.casa.forEach((voce) => {
-      const li = el("li", "numero");
-      const e = el("span", "numero__emoji", voce.emoji);
-      e.setAttribute("aria-hidden", "true");
-      li.appendChild(e);
-      li.appendChild(el("span", "numero__n", voce.numero));
-      li.appendChild(el("span", "numero__l", voce.etichetta));
-      lista.appendChild(li);
     });
   })();
 

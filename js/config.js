@@ -42,40 +42,6 @@ const CONFIG = {
   ],
   messaggioWhatsapp: "Ciao! Ho visto il sito della casa nuova 🏡 Quando posso passare a trovarvi?",
 
-  /* --- LA NOSTRA STORIA ------------------------------------------------ */
-  storia: [
-    {
-      quando: "Da sempre",
-      titolo: "Eravamo «quei due amici»",
-      testo: "Ci conosciamo da una vita. Per anni tutti ci hanno guardati con quella faccia lì. Avevano ragione loro.",
-    },
-    {
-      quando: "1 marzo 2025",
-      titolo: "Diventiamo ufficialmente noi",
-      testo: "Nessun colpo di scena, nessuna app di incontri. Solo il momento in cui abbiamo smesso di fare finta.",
-    },
-    {
-      quando: "Il primo appuntamento",
-      titolo: "Sushi",
-      testo: "Non è andato storto niente. Assolutamente niente. Cosa che, secondo i nostri amici, è la parte più sospetta di tutta la storia.",
-    },
-    {
-      quando: "Poco dopo",
-      titolo: "Il piano esisteva già",
-      testo: "Parlavamo di andare a vivere insieme ancora prima di essere ufficialmente fidanzati. Non è stato un passo avanti: era il programma dall\'inizio.",
-    },
-    {
-      quando: "4 settembre 2026",
-      titolo: "Le chiavi",
-      testo: "Via Priora, 1. Quaranta metri quadri, un terrazzo con vista mare e un numero di scatoloni che nessuno dei due vuole contare.",
-    },
-    {
-      quando: "1 marzo 2027",
-      titolo: "Due anni",
-      testo: "I primi da conviventi. Se stai leggendo questa riga e non sei ancora passato a trovarci, è tardi.",
-    },
-  ],
-
   /* --- I DUE INQUILINI ------------------------------------------------- */
   inquilini: [
     {
@@ -106,25 +72,6 @@ const CONFIG = {
     },
   ],
 
-  /* --- CHI FA COSA ------------------------------------------------------
-     Percentuale a sinistra = Milena, a destra = Sasà.
-     ------------------------------------------------------------------- */
-  chiFaCosa: [
-    { cosa: "Cucinare",           lei: 50,  lui: 50 },
-    { cosa: "Pulire",             lei: 50,  lui: 50 },
-    { cosa: "Scegliere la serie", lei: 50,  lui: 50 },
-    { cosa: "Pagare le bollette", lei: 50,  lui: 50 },
-    { cosa: "Scegliere la musica", lei: 0,  lui: 100, nota: "L\'unica voce non negoziabile." },
-  ],
-
-  /* --- LA CASA IN QUATTRO NUMERI --------------------------------------- */
-  casa: [
-    { emoji: "📐", numero: "40",  etichetta: "metri quadri, scatoloni inclusi" },
-    { emoji: "🪜", numero: "0",   etichetta: "scale da fare: siamo al piano terra" },
-    { emoji: "🌅", numero: "1",   etichetta: "terrazzo con vista mare (il motivo di tutto)" },
-    { emoji: "🪴", numero: "0",   etichetta: "piante possedute, e quindi zero piante uccise" },
-  ],
-
   /* --- COSA PORTARE ----------------------------------------------------
      Ogni oggetto ha 3 frasi. Cliccando più volte sulla stessa card ne esce
      una diversa ogni volta. Puoi aggiungerne quante vuoi.
@@ -152,7 +99,7 @@ const CONFIG = {
       emoji: "🕯️",
       nome: "Una candela profumata",
       frasi: [
-        "Sì! Serve qualcosa che copra l\'odore di scatolone e di cartone.",
+        "Sì! Serve qualcosa che copra l\'odore di casa appena traslocata.",
         "Approvata. Ma se profuma di «brezza marina» sappi che il mare vero ce l\'abbiamo davanti, dal terrazzo.",
         "Perfetta per la fase «facciamo finta di essere adulti con gusto».",
       ],
@@ -176,21 +123,21 @@ const CONFIG = {
       ],
     },
     {
-      emoji: "🎶",
-      nome: "Un disco",
+      emoji: "🐔",
+      nome: "Una gallina",
       frasi: [
-        "Puoi portarlo. Ma la musica in questa casa la sceglie Sasà, e non è una discussione aperta.",
-        "Accettato con riserva. Verrà valutato da una commissione composta da Sasà e da Sasà.",
-        "Se passa il veto entra nella colonna sonora ufficiale di Via Priora. Se non passa, lo teniamo comunque: siamo educati.",
+        "Sappiamo perfettamente cosa stai pensando. La risposta resta no. Ma apprezziamo lo spirito.",
+        "È l\'unica voce di questa lista che non puoi davvero portare. Sta qui solo per farti soffrire un po\'.",
+        "Se ci riesci hai la nostra ammirazione eterna e il divieto assoluto di rifarlo.",
       ],
     },
     {
-      emoji: "🧂",
-      nome: "Pane e sale",
+      emoji: "🍸",
+      nome: "Un Gin Mare tonic",
       frasi: [
-        "La tradizione! Pane perché non manchi mai, sale perché la vita abbia sapore. Ci hai commossi.",
-        "Rispetto assoluto. Le nonne approvano, e con loro tutta la zona collinare.",
-        "Scelta da persona seria. Ti vogliamo bene.",
+        "Risposta corretta. Si prepara subito, si beve fuori e non si discute.",
+        "Accettato senza riserve: è l\'unica cosa su cui non abbiamo mai litigato.",
+        "Portalo e ti perdoniamo qualsiasi altra scelta discutibile tu abbia fatto oggi.",
       ],
     },
     {
@@ -206,13 +153,12 @@ const CONFIG = {
 
   /* --- COSA NON PORTARE ------------------------------------------------ */
   nonPortare: [
-    { titolo: "Le galline", nota: "Purtroppo non si può. Sappiamo tutti perché. Non ne parliamo più." },
+    { titolo: "Le galline", nota: "Sì, le abbiamo messe anche nella lista dei regali. Era una trappola e ci sei cascato." },
     { titolo: "Un altro set di tazze", nota: "Abbiamo litigato per settimane su quante comprarne. Il dossier è chiuso e sigillato." },
     { titolo: "Gli scacchi", nota: "Per il tuo bene, non per il nostro." },
-    { titolo: "Ex, o fidanzati non ancora approvati", nota: "I partner nuovi passano prima da una valutazione. Il comitato siamo noi due e non facciamo sconti." },
+    { titolo: "Ex, o fidanzati non approvati dalla Corte Suprema", nota: "La Corte Suprema è Milena. Il giudizio è insindacabile e non esiste appello." },
     { titolo: "L\'intenzione di aprire un conto corrente", nota: "Milena è una banchiera. Entri per un caffè, esci con un piano di risparmio." },
     { titolo: "I bambini", nota: "Quaranta metri quadri. Ci abbiamo pensato. La risposta è no." },
-    { titolo: "Altri scatoloni", nota: "Ne abbiamo abbastanza da costruirci una seconda casa accanto a questa." },
   ],
 
   /* --- DOMANDE FREQUENTI ----------------------------------------------- */
