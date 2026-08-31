@@ -216,10 +216,10 @@
     if (!lista || !Array.isArray(CONFIG.nonPortare)) return;
 
     CONFIG.nonPortare.forEach((voce) => {
+      // alcune voci non hanno spiegazione: in quel caso niente riga vuota
       const li = document.createElement("li");
-      li.innerHTML =
-        '<span class="dont__t">' + voce.titolo + "</span>" +
-        '<span class="dont__n">' + voce.nota + "</span>";
+      li.appendChild(el("span", "dont__t", voce.titolo));
+      if (voce.nota) li.appendChild(el("span", "dont__n", voce.nota));
       lista.appendChild(li);
     });
   })();
@@ -357,61 +357,6 @@
     if (testo != null) n.textContent = testo;
     return n;
   }
-
-  /* ---------------------------------------------------------------------
-     I DUE INQUILINI
-     ------------------------------------------------------------------- */
-  (function inquilini() {
-    const box = $("#inquilini-lista");
-    if (!box || !Array.isArray(CONFIG.inquilini)) return;
-
-    CONFIG.inquilini.forEach((p) => {
-      const card = el("article", "inquilino");
-
-      const testa = el("div", "inquilino__testa");
-      const emoji = el("span", "inquilino__emoji", p.emoji);
-      emoji.setAttribute("aria-hidden", "true");
-      testa.appendChild(emoji);
-      const chi = el("div");
-      chi.appendChild(el("h3", "inquilino__nome", p.nome));
-      chi.appendChild(el("p", "inquilino__ruolo", p.ruolo));
-      testa.appendChild(chi);
-      card.appendChild(testa);
-
-      card.appendChild(el("p", "inquilino__quando", p.quando));
-      card.appendChild(el("span", "inquilino__super", "Superpotere: " + p.superpotere));
-      card.appendChild(el("p", "inquilino__avviso", p.avvertenza));
-
-      const voci = el("ul", "inquilino__voci");
-      (p.voci || []).forEach((v) => {
-        const li = el("li");
-        li.appendChild(el("span", null, v.etichetta));
-        li.appendChild(el("span", null, v.valore));
-        voci.appendChild(li);
-      });
-      card.appendChild(voci);
-
-      box.appendChild(card);
-    });
-  })();
-
-  /* ---------------------------------------------------------------------
-     SCOMMESSE APERTE
-     ------------------------------------------------------------------- */
-  (function scommesse() {
-    const lista = $("#bets");
-    if (!lista || !Array.isArray(CONFIG.scommesse)) return;
-
-    CONFIG.scommesse.forEach((s) => {
-      const li = el("li", "bet");
-      li.appendChild(el("span", "bet__evento", s.evento));
-      const q = el("span", "bet__quota", s.quota);
-      q.setAttribute("aria-label", "quota " + s.quota);
-      li.appendChild(q);
-      li.appendChild(el("span", "bet__nota", s.nota));
-      lista.appendChild(li);
-    });
-  })();
 
   /* ---------------------------------------------------------------------
      DOMANDE FREQUENTI

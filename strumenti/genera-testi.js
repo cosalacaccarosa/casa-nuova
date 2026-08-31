@@ -46,7 +46,6 @@ push("| Cosa | Testo |");
 push("|---|---|");
 push(`| Occhiello | ${daHtml(/hero__eyebrow">([^<]+)</, "occhiello")} |`);
 push(`| Nomi | ${CONFIG.lei} & ${CONFIG.lui} |`);
-push(`| Zerbino | ${daHtml(/zerbino__testo">([\s\S]*?)<\/span>/, "zerbino").replace(/\s+/g, " ")} |`);
 push("");
 push("**Frase di apertura**");
 push("");
@@ -70,27 +69,8 @@ push(`| Etichetta dopo il trasloco | ${daFile(app, /label\.textContent = "(Convi
 push(`| Riga sotto, dopo il trasloco | Dal [data] ${daFile(app, /dataScritta \+ "([^"]+)"/, "cd3")} |`);
 push("");
 
-/* ---------- 2. INQUILINI ---------- */
-push("## 2 · I due inquilini");
-push("");
-push(`**Titolo:** ${daHtml(/id="inquilini">[\s\S]*?<h2 class="h2">([\s\S]*?)<\/h2>/, "t inquilini")}`);
-push(`**Sottotitolo:** ${daHtml(/id="inquilini">[\s\S]*?section__intro">([\s\S]*?)<\/p>/, "i inquilini")}`);
-push("");
-CONFIG.inquilini.forEach((p) => {
-  push(`### ${p.nome}`);
-  push("");
-  push("| Campo | Testo |");
-  push("|---|---|");
-  push(`| Ruolo | ${p.ruolo} |`);
-  push(`| Quando c'è | ${p.quando} |`);
-  push(`| Superpotere | ${p.superpotere} |`);
-  push(`| Avvertenza | ${p.avvertenza} |`);
-  p.voci.forEach((v) => push(`| ${v.etichetta} | ${v.valore} |`));
-  push("");
-});
-
 /* ---------- 3. COSA PORTO ---------- */
-push("## 3 · Cosa porto?");
+push("## 2 · Cosa porto?");
 push("");
 push(`**Titolo:** ${daHtml(/id="cosa-portare">[\s\S]*?<h2 class="h2">([\s\S]*?)<\/h2>/, "t regali")}`);
 push(`**Sottotitolo:** ${daHtml(/id="cosa-portare">[\s\S]*?section__intro">([\s\S]*?)<\/p>/, "i regali")}`);
@@ -107,7 +87,7 @@ CONFIG.regali.forEach((r) => {
 });
 
 /* ---------- 4. RUOTA ---------- */
-push("## 4 · La ruota della fortuna");
+push("## 3 · La ruota della fortuna");
 push("");
 push(`**Titolo:** ${daHtml(/id="ruota">[\s\S]*?<h2 class="h2">([\s\S]*?)<\/h2>/, "t ruota")}`);
 push(`**Sottotitolo:** ${daHtml(/id="ruota">[\s\S]*?section__intro">([\s\S]*?)<\/p>/, "i ruota")}`);
@@ -118,11 +98,11 @@ push(`| Bottone | ${daHtml(/id="spin"[^>]*>([^<]+)</, "spin")} |`);
 push(`| Mentre gira | ${daFile(app, /bottone\.textContent = "(La ruota[^"]+)"/, "gira")} |`);
 push(`| Bottone dopo | ${daFile(app, /bottone\.textContent = "(Gira di nuovo)"/, "gira2")} |`);
 push("");
-push("_La ruota usa gli stessi oggetti e le stesse frasi della sezione 3._");
+push("_La ruota usa gli stessi oggetti e le stesse frasi della sezione 2._");
 push("");
 
 /* ---------- 5. NON PORTARE ---------- */
-push("## 5 · Cosa non portare");
+push("## 4 · Cosa non portare");
 push("");
 push(`**Titolo:** ${daHtml(/id="non-portare">[\s\S]*?<h2 class="h2">([\s\S]*?)<\/h2>/, "t dont")}`);
 push(`**Sottotitolo:** ${daHtml(/id="non-portare">[\s\S]*?section__intro">([\s\S]*?)<\/p>/, "i dont")}`);
@@ -132,19 +112,8 @@ push("|---|---|");
 CONFIG.nonPortare.forEach((v) => push(`| ${v.titolo} | ${v.nota} |`));
 push("");
 
-/* ---------- 6. SCOMMESSE ---------- */
-push("## 6 · Scommesse aperte");
-push("");
-push(`**Titolo:** ${daHtml(/id="scommesse">[\s\S]*?<h2 class="h2">([\s\S]*?)<\/h2>/, "t bet")}`);
-push(`**Sottotitolo:** ${daHtml(/id="scommesse">[\s\S]*?section__intro">([\s\S]*?)<\/p>/, "i bet")}`);
-push("");
-push("| Evento | Quota | Nota |");
-push("|---|---|---|");
-CONFIG.scommesse.forEach((s) => push(`| ${s.evento} | ${s.quota} | ${s.nota} |`));
-push("");
-
 /* ---------- 7. FAQ ---------- */
-push("## 7 · Domande frequenti");
+push("## 5 · Domande frequenti");
 push("");
 push(`**Titolo:** ${daHtml(/id="faq">[\s\S]*?<h2 class="h2">([\s\S]*?)<\/h2>/, "t faq")}`);
 push(`**Sottotitolo:** ${daHtml(/id="faq">[\s\S]*?section__intro">([\s\S]*?)<\/p>/, "i faq")}`);
@@ -157,7 +126,7 @@ CONFIG.faq.forEach((f) => {
 });
 
 /* ---------- 8. DOVE ---------- */
-push("## 8 · Dove siamo");
+push("## 6 · Dove siamo");
 push("");
 push(`**Titolo:** ${daHtml(/id="dove">[\s\S]*?<h2 class="h2">([\s\S]*?)<\/h2>/, "t dove")}`);
 push("");
@@ -170,7 +139,7 @@ push(`| Bottone | ${daHtml(/id="map-link"[^>]*>[\s\S]*?<\/svg>\s*([^<]+)</, "map
 push("");
 
 /* ---------- 9. GALLERIA ---------- */
-push("## 9 · Galleria");
+push("## 7 · Galleria");
 push("");
 push(`**Titolo:** ${daHtml(/id="galleria">[\s\S]*?<h2 class="h2">([\s\S]*?)<\/h2>/, "t gal")}`);
 push(`**Sottotitolo:** ${daHtml(/id="galleria">[\s\S]*?section__intro">([\s\S]*?)<\/p>/, "i gal")}`);
@@ -183,7 +152,7 @@ CONFIG.foto.forEach((f) => push(`| ${f.didascalia} | ${f.emoji || ""} | ${f.file
 push("");
 
 /* ---------- 10. SCRIVICI ---------- */
-push("## 10 · Fatecelo sapere");
+push("## 8 · Fatecelo sapere");
 push("");
 push(`**Titolo:** ${daHtml(/id="scrivici">[\s\S]*?<h2 class="h2">([\s\S]*?)<\/h2>/, "t rsvp")}`);
 push(`**Sottotitolo:** ${daHtml(/id="scrivici">[\s\S]*?section__intro">([\s\S]*?)<\/p>/, "i rsvp")}`);
@@ -195,7 +164,7 @@ push(`| Messaggio già scritto su WhatsApp | ${CONFIG.messaggioWhatsapp} |`);
 push("");
 
 /* ---------- 11. CHIUSURA + SEGRETO ---------- */
-push("## 11 · Chiusura e uovo di Pasqua");
+push("## 9 · Chiusura e uovo di Pasqua");
 push("");
 push("| Cosa | Testo |");
 push("|---|---|");
