@@ -20,11 +20,11 @@ const CONFIG = {
   giornoSettimana: "venerdì",
 
   /* --- DOVE ------------------------------------------------------------ */
-  citta: "Sorrento",
+  citta: "80067 Sorrento (NA)",
   // Indirizzo e numeri sono codificati per non lasciarli in chiaro nella
   // pagina (i bot che raccolgono dati non li leggono). Il browser li decodifica
   // al volo. Per cambiarli usa lo strumento in fondo a questo file.
-  _indirizzo: "VmlhIFByaW9yYSwgMSDigJQgODAwNjcgU29ycmVudG8gKE5BKQ==",
+  _indirizzo: "VmlhIFByaW9yYSwgMQ==",
   _mappaQuery: "VmlhIFByaW9yYSAxLCA4MDA2NyBTb3JyZW50byBOQSwgSXRhbGlh",
 
   // Indicazioni pratiche. Cancella le righe che non ti servono.
