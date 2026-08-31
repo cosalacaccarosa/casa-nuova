@@ -31,8 +31,8 @@ const CONFIG = {
   comeArrivare: [
     "Piano terra: nessuna scala da fare, nessun ascensore da aspettare.",
     "Zona collinare, cancello elettrico.",
-    "Citofono: [DA COMPLETARE]",
-    "Dove parcheggiare: [DA COMPLETARE]",
+    "Citofono numero 3.",
+    "In macchina: conviene parcheggiare dalle parti del ristorante Il Borgo.",
   ],
 
   /* --- CONTATTI WHATSAPP ----------------------------------------------- */
@@ -209,6 +209,7 @@ const CONFIG = {
     { titolo: "Le galline", nota: "Purtroppo non si può. Sappiamo tutti perché. Non ne parliamo più." },
     { titolo: "Un altro set di tazze", nota: "Abbiamo litigato per settimane su quante comprarne. Il dossier è chiuso e sigillato." },
     { titolo: "Gli scacchi", nota: "Per il tuo bene, non per il nostro." },
+    { titolo: "Ex, o fidanzati non ancora approvati", nota: "I partner nuovi passano prima da una valutazione. Il comitato siamo noi due e non facciamo sconti." },
     { titolo: "L\'intenzione di aprire un conto corrente", nota: "Milena è una banchiera. Entri per un caffè, esci con un piano di risparmio." },
     { titolo: "I bambini", nota: "Quaranta metri quadri. Ci abbiamo pensato. La risposta è no." },
     { titolo: "Altri scatoloni", nota: "Ne abbiamo abbastanza da costruirci una seconda casa accanto a questa." },
@@ -218,7 +219,7 @@ const CONFIG = {
   faq: [
     {
       d: "Posso restare a dormire?",
-      r: "Sì. C\'è un divano letto e un letto gonfiabile. Chi arriva secondo scopre da solo quale dei due gli tocca.",
+      r: "Sì. C\'è un divano letto e un letto gonfiabile, e chi arriva secondo scopre da solo quale dei due gli tocca. Se vieni da lontano — sì, stiamo guardando chi arriva da Prata Sannita — non è un\'offerta di cortesia: è un obbligo. A quell\'ora non si riparte.",
     },
     {
       d: "Devo avvisare prima?",
