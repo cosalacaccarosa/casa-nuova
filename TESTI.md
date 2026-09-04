@@ -26,20 +26,19 @@ Sito: https://cosalacaccarosa.github.io/casa-nuova/
 
 Ci conosciamo da una vita, stiamo insieme da un anno e mezzo e adesso abbiamo quaranta metri quadri, una cucina e un solo citofono.
 
-**Sotto il countdown**
+**Sotto il riquadro**
 
 Non ci sarà una festa con data e ora. / La porta è aperta: venite quando volete, ma fateci sapere prima così prepariamo qualcosa di buono.
 
 **Freccia in fondo:** Chi troverai dietro la porta
 
-### Countdown
+### Siamo a casa
 
 | Cosa | Testo |
 |---|---|
-| Data del trasloco | venerdì 4 settembre 2026 |
-| Etichetta prima del trasloco | Traslochiamo tra |
-| Etichetta dopo il trasloco | Conviviamo ufficialmente da |
-| Riga sotto, dopo il trasloco | Dal [data]  — e la porta è già aperta |
+| Sopra | Ci siamo |
+| Frase grande | Siamo a casa! |
+| Sotto | Dal 4 settembre 2026, Via Priora 1 |
 
 ## 2 · Cosa porto?
 

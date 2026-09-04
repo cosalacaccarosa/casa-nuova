@@ -23,6 +23,18 @@
   const menoAnimazioni = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------------------------------------------------------------------
+     Ogni pezzo del sito gira dentro questa funzione. Se uno si rompe, si
+     ferma solo quello: prima un singolo errore spegneva tutta la pagina.
+     ------------------------------------------------------------------- */
+  function blocco(nome, fn) {
+    try {
+      fn();
+    } catch (errore) {
+      console.error("Il blocco «" + nome + "» non e riuscito a partire:", errore);
+    }
+  }
+
+  /* ---------------------------------------------------------------------
      Nomi e testi semplici
      ------------------------------------------------------------------- */
   $$("[data-fill]").forEach((el) => {
@@ -31,77 +43,9 @@
   });
 
   /* ---------------------------------------------------------------------
-     COUNTDOWN
-     ------------------------------------------------------------------- */
-  (function countdown() {
-    const grid  = $("#cd-grid");
-    const label = $("#cd-label");
-    const dateP = $("#cd-date");
-    const box   = $("#countdown");
-    if (!grid) return;
-
-    const target = new Date(CONFIG.dataTrasloco + "T00:00:00");
-    if (isNaN(target)) { box.hidden = true; return; }
-
-    const mesi = ["gennaio","febbraio","marzo","aprile","maggio","giugno",
-                  "luglio","agosto","settembre","ottobre","novembre","dicembre"];
-    const dataScritta = target.getDate() + " " + mesi[target.getMonth()] + " " + target.getFullYear();
-
-    let precedenti = [];
-    function unita(n, singolare, plurale) {
-      return '<div class="cd-unit"><span class="cd-unit__n">' + n +
-             '</span><span class="cd-unit__l">' + (n === 1 ? singolare : plurale) + "</span></div>";
-    }
-
-    // evidenzia solo le cifre che sono davvero cambiate
-    function segnalaCambi(valori) {
-      const unita = grid.querySelectorAll(".cd-unit");
-      valori.forEach((v, i) => {
-        if (precedenti[i] !== undefined && precedenti[i] !== v && unita[i]) {
-          unita[i].classList.add("cd-unit--cambia");
-        }
-      });
-      precedenti = valori;
-    }
-
-    function tick() {
-      const diff = target - new Date();
-
-      if (diff > 0) {
-        const s = Math.floor(diff / 1000);
-        const valori = [
-          Math.floor(s / 86400),
-          Math.floor(s / 3600) % 24,
-          Math.floor(s / 60) % 60,
-          s % 60,
-        ];
-        grid.innerHTML =
-          unita(valori[0], "giorno", "giorni") +
-          unita(valori[1], "ora",    "ore") +
-          unita(valori[2], "minuto", "minuti") +
-          unita(valori[3], "secondo","secondi");
-        segnalaCambi(valori);
-        label.textContent = "Traslochiamo tra";
-        dateP.textContent = (CONFIG.giornoSettimana ? CONFIG.giornoSettimana + " " : "") + dataScritta;
-      } else {
-        // Dopo il trasloco il countdown diventa un "contadiamo da"
-        const giorni = Math.floor(-diff / 86400000);
-        grid.innerHTML = unita(giorni, "giorno", "giorni");
-        label.textContent = "Conviviamo ufficialmente da";
-        dateP.textContent = "Dal " + dataScritta + " — e la porta è già aperta";
-        box.classList.add("countdown--arrivati");
-        clearInterval(timer);
-      }
-    }
-
-    tick();
-    const timer = setInterval(tick, 1000);
-  })();
-
-  /* ---------------------------------------------------------------------
      COSA PORTARE — le card che rivelano una frase diversa a ogni tocco
      ------------------------------------------------------------------- */
-  (function cards() {
+  blocco("cards", function () {
     const lista = $("#cards");
     if (!lista || !Array.isArray(CONFIG.regali)) return;
 
@@ -135,12 +79,12 @@
       li.appendChild(btn);
       lista.appendChild(li);
     });
-  })();
+  });
 
   /* ---------------------------------------------------------------------
      RUOTA DELLA FORTUNA
      ------------------------------------------------------------------- */
-  (function ruota() {
+  blocco("ruota", function () {
     const svg    = $("#wheel");
     const bottone = $("#spin");
     const esito  = $("#wheel-result");
@@ -230,12 +174,12 @@
         if (/gallin/i.test(voce.nome)) Galline.sbircia();
       }, attesa);
     });
-  })();
+  });
 
   /* ---------------------------------------------------------------------
      COSA NON PORTARE
      ------------------------------------------------------------------- */
-  (function nonPortare() {
+  blocco("nonPortare", function () {
     const lista = $("#dont");
     if (!lista || !Array.isArray(CONFIG.nonPortare)) return;
 
@@ -246,12 +190,12 @@
       if (voce.nota) li.appendChild(el("span", "dont__n", voce.nota));
       lista.appendChild(li);
     });
-  })();
+  });
 
   /* ---------------------------------------------------------------------
      DOVE SIAMO
      ------------------------------------------------------------------- */
-  (function dove() {
+  blocco("dove", function () {
     const indirizzo = dec(CONFIG._indirizzo);
     const query = dec(CONFIG._mappaQuery);
 
@@ -285,7 +229,7 @@
           note.appendChild(li);
         });
     }
-  })();
+  });
 
   /* ---------------------------------------------------------------------
      LE FOTO
@@ -330,8 +274,18 @@
     function monta(dove, voce, classe) {
       const didascalia = voce.didascalia || "";
 
+      // Riscrivere className cancellerebbe le classi messe da altri pezzi
+      // (per esempio quelle della comparsa a scorrimento): le riportiamo.
+      function riscriviClassi(vuota) {
+        const altre = Array.from(dove.classList).filter((c) => c.indexOf("appare") === 0);
+        dove.className = [classe]
+          .concat(vuota ? [classe + "--vuota"] : [])
+          .concat(altre)
+          .join(" ");
+      }
+
       function segnaposto() {
-        dove.className = classe + " " + classe + "--vuota";
+        riscriviClassi(true);
         dove.removeAttribute("role");
         dove.removeAttribute("tabindex");
         dove.removeAttribute("aria-label");
@@ -347,7 +301,7 @@
         im.src = src;
         im.alt = didascalia;
 
-        dove.className = classe;
+        riscriviClassi(false);
         dove.innerHTML = "";
         dove.appendChild(im);
         if (didascalia) dove.appendChild(el("figcaption", classe + "__testo", didascalia));
@@ -375,14 +329,14 @@
   })();
 
   /* --- la vostra foto --- */
-  (function ritratto() {
+  blocco("ritratto", function () {
     const dove = $("#ritratto");
     if (!dove || !CONFIG.chiTroverai) return;
     Foto.monta(dove, CONFIG.chiTroverai, "ritratto");
-  })();
+  });
 
   /* --- le due foto per arrivare --- */
-  (function fotoArrivo() {
+  blocco("fotoArrivo", function () {
     const lista = $("#foto-arrivo");
     if (!lista || !Array.isArray(CONFIG.fotoArrivo)) return;
 
@@ -393,7 +347,7 @@
       li.appendChild(fig);
       lista.appendChild(li);
     });
-  })();
+  });
 
   /* ---------------------------------------------------------------------
      IL MODULO + I BOTTONI WHATSAPP
@@ -401,7 +355,7 @@
      compone un messaggio WhatsApp gia scritto, che parte solo se lo manda
      l'ospite. Niente lascia il browser prima di quel momento.
      ------------------------------------------------------------------- */
-  (function modulo() {
+  blocco("modulo", function () {
     const box = $("#rsvp");
     if (!box || !Array.isArray(CONFIG.contatti)) return;
 
@@ -521,7 +475,7 @@
     $("#modulo").addEventListener("input", aggiornaLink);
     $("#modulo").addEventListener("submit", (e) => e.preventDefault());
     aggiornaCorte();
-  })();
+  });
 
   /* ---------------------------------------------------------------------
      Piccolo aiuto per costruire elementi senza innerHTML
@@ -536,7 +490,7 @@
   /* ---------------------------------------------------------------------
      DOMANDE FREQUENTI
      ------------------------------------------------------------------- */
-  (function faq() {
+  blocco("faq", function () {
     const box = $("#faq-lista");
     if (!box || !Array.isArray(CONFIG.faq)) return;
 
@@ -548,7 +502,7 @@
       d.appendChild(el("p", "faq__r", voce.r));
       box.appendChild(d);
     });
-  })();
+  });
 
   /* ---------------------------------------------------------------------
      LE GALLINE
@@ -598,7 +552,7 @@
   })();
 
   /* --- ogni tanto ne passa una, senza motivo --- */
-  (function gallinaDiPassaggio() {
+  blocco("gallinaDiPassaggio", function () {
     const conf = CONFIG.galline || {};
     if (menoAnimazioni || conf.attive === false) return;
 
@@ -615,10 +569,10 @@
       }, attesa);
     }
     prossima();
-  })();
+  });
 
   /* --- cinque clic sul titolo e arrivano tutte insieme --- */
-  (function uovoDiPasqua() {
+  blocco("uovoDiPasqua", function () {
     const titolo = $("#titolo");
     const toast = $("#toast");
     if (!titolo || !toast) return;
@@ -639,19 +593,19 @@
 
       Galline.corrono(7);
     });
-  })();
+  });
 
   /* --- la card della gallina ne fa uscire una --- */
-  (function gallinaDallaCard() {
+  blocco("gallinaDallaCard", function () {
     $$(".card").forEach((card) => {
       const nome = card.querySelector(".card__name");
       if (!nome || !/gallin/i.test(nome.textContent)) return;
       card.addEventListener("click", () => Galline.sbircia());
     });
-  })();
+  });
 
   /* --- il modulo: quante ne dichiari, tante ne escono --- */
-  (function gallineDalModulo() {
+  blocco("gallineDalModulo", function () {
     const campo = $("#m-galline");
     if (!campo) return;
     let ultimo = 0;
@@ -660,13 +614,13 @@
       if (n > ultimo) Galline.corrono(n - ultimo);
       ultimo = n;
     });
-  })();
+  });
 
   /* ---------------------------------------------------------------------
      COMPARSA MENTRE SI SCORRE
      Le sezioni entrano scivolando invece di essere gia lì.
      ------------------------------------------------------------------- */
-  (function comparse() {
+  blocco("comparse", function () {
     if (menoAnimazioni || !("IntersectionObserver" in window)) return;
 
     // gruppi di elementi che entrano a scalare, uno dopo l'altro
@@ -711,20 +665,20 @@
         e.classList.add("appare--visibile");
       });
     }, 2500);
-  })();
+  });
 
   /* ---------------------------------------------------------------------
      Le sezioni vengono costruite da JavaScript: se qualcuno apre il sito
      con un link tipo .../#faq, il browser ha già saltato prima che il
      contenuto esistesse. Riportiamo la pagina al punto giusto.
      ------------------------------------------------------------------- */
-  if (location.hash) {
+  blocco("ancore", function () {
+    if (!location.hash) return;
     const bersaglio = document.getElementById(location.hash.slice(1));
-    if (bersaglio) {
-      const vai = () => bersaglio.scrollIntoView({ behavior: "auto", block: "start" });
-      vai();                        // subito, ora che le sezioni esistono
-      requestAnimationFrame(vai);   // e di nuovo dopo il primo disegno
-    }
-  }
+    if (!bersaglio) return;
+    const vai = () => bersaglio.scrollIntoView({ behavior: "auto", block: "start" });
+    vai();                        // subito, ora che le sezioni esistono
+    requestAnimationFrame(vai);   // e di nuovo dopo il primo disegno
+  });
 
 })();

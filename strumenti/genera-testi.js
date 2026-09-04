@@ -53,22 +53,19 @@ push("**Frase di apertura**");
 push("");
 push(daHtml(/<p class="hero__lead">([\s\S]*?)<\/p>/, "lead"));
 push("");
-push("**Sotto il countdown**");
+push("**Sotto il riquadro**");
 push("");
 push(daHtml(/<p class="hero__invite">([\s\S]*?)<\/p>/, "invite"));
 push("");
 push(`**Freccia in fondo:** ${daHtml(/scroll-hint[^>]*>\s*<span>([^<]+)</, "scroll")}`);
 push("");
-push("### Countdown");
+push("### Siamo a casa");
 push("");
 push("| Cosa | Testo |");
 push("|---|---|");
-const mesi = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
-const d = new Date(CONFIG.dataTrasloco + "T00:00:00");
-push(`| Data del trasloco | ${CONFIG.giornoSettimana} ${d.getDate()} ${mesi[d.getMonth()]} ${d.getFullYear()} |`);
-push(`| Etichetta prima del trasloco | ${daFile(app, /label\.textContent = "([^"]+)";\s*\n\s*dateP\.textContent = \(CONFIG/, "cd1")} |`);
-push(`| Etichetta dopo il trasloco | ${daFile(app, /label\.textContent = "(Conviviamo[^"]+)"/, "cd2")} |`);
-push(`| Riga sotto, dopo il trasloco | Dal [data] ${daFile(app, /dataScritta \+ "([^"]+)"/, "cd3")} |`);
+push(`| Sopra | ${daHtml(/arrivo__occhiello">([^<]+)</, "occhiello arrivo")} |`);
+push(`| Frase grande | ${daHtml(/arrivo__titolo">([^<]+)</, "titolo arrivo")} |`);
+push(`| Sotto | ${daHtml(/arrivo__data">([^<]+)</, "data arrivo")} |`);
 push("");
 
 /* ---------- 3. COSA PORTO ---------- */

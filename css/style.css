@@ -162,55 +162,39 @@ button { font: inherit; color: inherit; }
 }
 .hero__invite strong { color: var(--inchiostro); }
 
-/* --- countdown -------------------------------------------------------- */
-.countdown {
+/* --- siamo a casa ----------------------------------------------------- */
+.arrivo {
   display: inline-block;
   background: var(--carta);
   border: 1px solid var(--bordo);
   border-radius: var(--raggio);
-  padding: 1.5rem clamp(1.2rem, 4vw, 2.5rem);
+  padding: 1.6rem clamp(1.6rem, 5vw, 3rem);
   box-shadow: var(--ombra);
   max-width: 100%;
+  animation: entrata 900ms 240ms cubic-bezier(.22,.61,.36,1) both;
 }
-.countdown__label {
+.arrivo__occhiello {
+  margin: 0 0 .6rem;
   text-transform: uppercase;
-  letter-spacing: .16em;
+  letter-spacing: .18em;
   font-size: .68rem;
   font-weight: 700;
   color: var(--inchiostro-soft);
-  margin-bottom: 1rem;
 }
-.countdown__grid {
-  display: flex;
-  justify-content: center;
-  gap: clamp(.6rem, 3vw, 1.6rem);
-  flex-wrap: wrap;
-}
-.cd-unit { min-width: 3.6rem; }
-.cd-unit__n {
-  display: block;
+.arrivo__titolo {
+  margin: 0;
   font-family: var(--serif);
-  font-size: clamp(1.9rem, 7vw, 2.9rem);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  color: var(--terracotta);
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.05;
+  color: var(--salvia-scuro);
 }
-.cd-unit__l {
-  display: block;
-  font-size: .65rem;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  color: var(--inchiostro-soft);
-  margin-top: .5rem;
-}
-.countdown__date {
-  margin: 1.1rem 0 0;
-  padding-top: 1rem;
+.arrivo__data {
+  margin: 1rem 0 0;
+  padding-top: .9rem;
   border-top: 1px solid var(--bordo);
   font-size: .9rem;
   color: var(--inchiostro-soft);
 }
-.countdown--arrivati .cd-unit__n { color: var(--salvia); }
 
 .scroll-hint {
   display: inline-flex; align-items: center; gap: .5rem;
@@ -713,19 +697,10 @@ main > .section:nth-of-type(odd) { background: var(--crema-2); }
 .hero__title { animation: entrata 900ms cubic-bezier(.22,.61,.36,1) both; }
 .hero__eyebrow { animation: entrata 700ms cubic-bezier(.22,.61,.36,1) both; }
 .hero__lead { animation: entrata 900ms 120ms cubic-bezier(.22,.61,.36,1) both; }
-.countdown { animation: entrata 900ms 240ms cubic-bezier(.22,.61,.36,1) both; }
 @keyframes entrata { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 
 .hero__title .amp { display: inline-block; transition: rotate 400ms cubic-bezier(.34,1.56,.64,1); }
 .hero__title:hover .amp { rotate: -12deg; }
-
-/* il secondo che scatta */
-.cd-unit__n { transition: opacity 160ms ease; }
-.cd-unit--cambia .cd-unit__n { animation: scatto 380ms ease; }
-@keyframes scatto {
-  0%   { opacity: .25; transform: translateY(-5px); }
-  100% { opacity: 1; transform: none; }
-}
 
 .btn:active { transform: translateY(1px) scale(.985); }
 

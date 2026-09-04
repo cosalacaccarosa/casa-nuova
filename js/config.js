@@ -12,12 +12,10 @@ const CONFIG = {
   lei: "Milena",
   lui: "Sasà",
 
-  /* --- QUANDO ----------------------------------------------------------
-     Formato: "ANNO-MESE-GIORNO". Il countdown punta a mezzanotte di
-     questo giorno. Dopo la data si trasforma da solo in "conviventi da X giorni".
+  /* --- QUANDO ---------------------------------------------------------
+     Il trasloco e fatto: la data ora e scritta direttamente in index.html,
+     nel riquadro "Siamo a casa!". Qui non serve piu niente.
      ------------------------------------------------------------------- */
-  dataTrasloco: "2026-09-04",
-  giornoSettimana: "venerdì",
 
   /* --- DOVE ------------------------------------------------------------ */
   citta: "80067 Sorrento (NA)",
